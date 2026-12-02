@@ -10,18 +10,23 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import logging
+import shutil
 import subprocess
 import time
 from collections import Counter, defaultdict
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 
-from ..api.pipeline import Models, analyze_audio
-from ..config import ARTIFACTS_DIR, DATA_DIR, FUSION_CONFIG_PATH, RESULTS_DIR, get_settings
+from ..api.pipeline import Models, _fuse_layers, analyze_audio, is_ordinary_talk
+from ..config import (ALERT_CONFIRM_TICKS, ALERT_INSTANT_SCORE, ALERT_MIN_WORDS, ALERT_SCORE, ARTIFACTS_DIR, DATA_DIR,
+                      FUSION_CONFIG_PATH, RESULTS_DIR, get_settings)
 from ..fusion.risk import fuse, load_config, script_component
+from ..understanding.redflags import red_flags
 from ..understanding.text_model import to_component
 from ..schemas import RiskComponents, TranscriptSegment
 from ..understanding import stt
@@ -128,6 +133,7 @@ def run_pipeline(clips: list[dict], models: Models, scripts: dict) -> list[dict]
             "redflags": res.final.components.redflags,
             "text_dec": (float(models.text_model.decision([" ".join(t.text for t in res.transcript)])[0])
                          if getattr(models, "text_model", None) is not None and res.transcript else -10.0),
+            "ordinary": is_ordinary_talk(" ".join(t.text for t in res.transcript), models),
             "flag_cats": sorted({f.category for f in res.red_flags if not f.negated}),
             "n_negated": sum(f.negated for f in res.red_flags),
             "safe_context": any("safe-context" in r for r in res.final.top_reasons),
@@ -191,9 +197,10 @@ def fused(r: dict, cfg: dict, use: set[str] | None = None) -> tuple[float, str]:
     use = use or {"fingerprint", "script", "redflags", "voice"}
     thr = cfg["fp_threshold"]
     hit = r["fp_aligned"] >= thr and "fingerprint" in use
+    ordinary = r.get("ordinary", False) and not hit and r["redflags"] == 0       # same rule as api/pipeline._fuse_layers
     comps = RiskComponents(fingerprint=r["fp_aligned"] / (r["fp_aligned"] + thr) if hit else 0.0,
                            script=((to_component(r["text_dec"], tuple(cfg["text_range"])) if cfg.get("text_range")
-                                    else script_component(r["sim"], cfg)) if "script" in use else 0.0),
+                                    else script_component(r["sim"], cfg)) if "script" in use and not ordinary else 0.0),
                            redflags=r["redflags"] if "redflags" in use else 0.0, voice=0.0)
     st = fuse(comps, hit, safe_context=r["safe_context"] and "redflags" in use, cfg=cfg)
     return st.score, st.level
@@ -373,7 +380,72 @@ def live_eval(clips: list[dict], models: Models, out: Path, split: str) -> dict:
             "legit_max_levels": dict(Counter(r["max_level"] for r in legit)),
             "tick_ms_p50": pct([r["tick_ms_p50"] for r in rows if r["tick_ms_p50"] is not None], 50),
             "tick_ms_max": round(float(max(r["tick_ms_max"] for r in rows if r["tick_ms_max"] is not None)), 1),
+            "alert_rule": {"confirm_ticks": ALERT_CONFIRM_TICKS, "alert_score": ALERT_SCORE,
+                           "instant_score": ALERT_INSTANT_SCORE, "min_words": ALERT_MIN_WORDS},
             "definition": "alert time + tick compute - end of the first transcript segment with a red flag"}
+
+
+def rerun_live(split: str) -> None:
+    """Re-measure only simulated live mode (after a live-mode change) and update that split in summary.json.
+
+    Upload metrics are left as they were. The earlier live result and its per-call CSV are kept beside the new ones
+    (`live_before_alert_confirmation`, live_latency_<split>_before.csv), so the change stays visible."""
+    summ_p = RESULTS_DIR / "summary.json"
+    summary = json.loads(summ_p.read_text(encoding="utf-8"))
+    res = summary["splits"][split]
+    old_csv, kept_csv = RESULTS_DIR / f"live_latency_{split}.csv", RESULTS_DIR / f"live_latency_{split}_before.csv"
+    if old_csv.exists() and not kept_csv.exists():
+        shutil.copyfile(old_csv, kept_csv)
+    if "live" in res and "alert_rule" not in res["live"]:
+        res.setdefault("live_before_alert_confirmation", res["live"])
+    lv = live_eval(load_clips(split, False), Models().load(warm_stt=False), RESULTS_DIR, split)
+    lv["measured_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    lv["note"] = ("Alert rule chosen on this split (selection data), so optimistic." if split == "dev2" else
+                  "Measured after the alert-confirmation change. The rule was chosen on dev 2 only, but it was designed "
+                  "after this split's earlier live result had been seen, so this is not a blind result.")
+    res["live"] = lv
+    res["detection_latency"] = f"p50 {lv['latency_s_p50']} s, p95 {lv['latency_s_p95']} s (see live)"
+    summary.update({"generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "git_commit": _git_commit()})
+    summ_p.write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"live ({split}): scam alerted {lv['scam_alerted']} | legit alert rate {lv['legit_alert_rate']} | latency p50 "
+          f"{lv['latency_s_p50']} s p95 {lv['latency_s_p95']} s | within 5 s {lv['share_within_5s']}")
+
+
+
+def eval_everyday() -> None:
+    """False alarms on ordinary talk: the locked, hand-written everyday set (typed text, no speech-to-text) through the
+    app's own fusion, with and without the ordinary-talk check."""
+    corpus = ROOT_DIR / "scripts" / "corpus"
+    raw = (corpus / "everyday_test.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != (corpus / "everyday_test.sha256").read_text().strip():
+        raise SystemExit("everyday_test.json changed since its hash was recorded: refusing to run.")
+    rows = json.loads(raw)
+    models, cfg = Models().load(warm_stt=False), load_config()
+    if models.talk_gate is None:
+        raise SystemExit("Train the ordinary-talk check first: python scripts/train_talk_gate.py")
+
+    def run(m: Models) -> dict:
+        states = [_fuse_layers(None, 0.0, [], red_flags([TranscriptSegment(start_s=0, end_s=10, text=r["text"], language="en")]),
+                               r["text"], cfg, 10.0, m) for r in rows]
+        flagged = [r["id"] for r, s in zip(rows, states) if s.level in ("high", "scam")]
+        return {"flagged": len(flagged), "suspicious": sum(s.level == "suspicious" for s in states),
+                "safe": sum(s.level == "safe" for s in states), "flagged_ids": flagged}
+
+    out = {"n": len(rows), "definition": "hand-written ordinary talk, text only; flagged = high or scam",
+           "without_check": run(replace(models, talk_gate=None)), "with_check": run(models)}
+    p = RESULTS_DIR / "summary.json"
+    summary = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"splits": {}}
+    summary["everyday"] = out
+    p.write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
+    for k in ("without_check", "with_check"):
+        print(f"everyday ({k}): flagged {out[k]['flagged']}/{out['n']}, suspicious {out[k]['suspicious']}")
+
+
+def check_test2_hash() -> None:
+    """Refuse to evaluate test2 if the locked scripts changed since their hash was recorded."""
+    h = hashlib.sha256((ROOT_DIR / "scripts" / "corpus" / "test2.json").read_bytes()).hexdigest()
+    if h != (ROOT_DIR / "scripts" / "corpus" / "test2.sha256").read_text().strip():
+        raise SystemExit("test2.json changed since its hash was recorded: refusing to run.")
 
 
 def _lat_stats(rows: list[dict]) -> dict:
@@ -425,8 +497,23 @@ def main() -> None:
     ap.add_argument("--calibrate-text", action="store_true", help="(dev2 only) fit the text-model range and write it to fusion_config.json")
     ap.add_argument("--quick", action="store_true", help="only clean/tel/gsm/snr10 versions")
     ap.add_argument("--no-live", action="store_true", help="skip the simulated-live latency evaluation")
+    ap.add_argument("--live-only", action="store_true",
+                    help="re-run only the simulated-live evaluation of a split already in summary.json")
+    ap.add_argument("--everyday", action="store_true", help="only count false alarms on the locked everyday-talk set")
+    ap.add_argument("--words", action="store_true", help="only evaluate the voice-command recogniser (data/words)")
     args = ap.parse_args()
     logging.basicConfig(level=logging.WARNING)
+    if args.everyday:
+        return eval_everyday()
+    if args.words:
+        from .word_eval import evaluate as evaluate_words
+        w = evaluate_words()
+        print("words:", json.dumps({k: w[k] for k in ("forced_choice", "with_rejection", "different_speaker")}))
+        return None
+    if args.split == "test2":
+        check_test2_hash()
+    if args.live_only:
+        return rerun_live(args.split)
     t0 = time.time()
     scripts = {s["id"]: s for s in json.load(open(DATA_DIR / "scripts.json", encoding="utf-8"))}
     if args.split == "holdout":
@@ -451,11 +538,6 @@ def main() -> None:
             raise SystemExit("Run the dev split first: test/holdout must use dev-calibrated settings.")
         if args.split in ("dev2", "test2", "holdout") and not cfg.get("text_range") and getattr(models, "text_model", None) is not None:
             raise SystemExit("Calibrate the text model first: run_eval --split dev2 --calibrate-text")
-        if args.split == "test2":
-            import hashlib
-            h = hashlib.sha256((ROOT_DIR / "scripts" / "corpus" / "test2.json").read_bytes()).hexdigest()
-            if h != (ROOT_DIR / "scripts" / "corpus" / "test2.sha256").read_text().strip():
-                raise SystemExit("test2.json changed since its hash was recorded: refusing to run.")
     res = evaluate(recs, cfg, args.split, RESULTS_DIR)
     res["layer1"]["index_hashes"] = len(models.index) if models.index else None
     if not args.no_live:
@@ -467,6 +549,9 @@ def main() -> None:
     res["runtime_s"] = round(time.time() - t0, 1)
     summ_p = RESULTS_DIR / "summary.json"
     summary = json.loads(summ_p.read_text(encoding="utf-8")) if summ_p.exists() else {"splits": {}}
+    earlier = summary["splits"].get(args.split, {})
+    if "live_before_alert_confirmation" in earlier:
+        res["live_before_alert_confirmation"] = earlier["live_before_alert_confirmation"]
     summary["splits"][args.split] = res
     summary.update({"generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "git_commit": _git_commit(),
                     "stt": {"model": get_settings().whisper_model, "language": get_settings().stt_language}})

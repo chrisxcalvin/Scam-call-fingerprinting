@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>ScamShield Voice</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238ab4ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5c2.5 0 5-1.2 8-3 3 1.8 5.500 3 8 3z'/%3E%3Cpath d='M8 12h1.5l1.2-3 2 6 1.3-3H16'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <script>
   // set the theme before first paint (no flash)
@@ -44,6 +45,10 @@
     <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6"/></symbol>
+    <symbol id="i-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
   </defs>
 </svg>
 
@@ -56,6 +61,9 @@
   </a>
   <nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
     <button role="tab" data-tab="console" aria-selected="true">Call</button>
+    <button role="tab" data-tab="lab" aria-selected="false">Speech Lab</button>
+    <button role="tab" data-tab="words" aria-selected="false">Voice Commands</button>
+    <button role="tab" data-tab="drill" aria-selected="false">Scam Drill</button>
     <button role="tab" data-tab="pipeline" aria-selected="false">Under the hood</button>
     <button role="tab" data-tab="results" aria-selected="false">Evaluation</button>
   </nav>
@@ -76,15 +84,29 @@
     <div id="home" class="home">
       <div id="home-alert" class="banner" data-kind="neutral" role="alert" hidden><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span id="home-alert-text"></span></div>
       <div class="hero">
+        <canvas id="hero-wave" class="hero-wave" aria-hidden="true"></canvas>
         <span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg> Real-time scam-call protection</span>
         <h1>Is this call a <em>scam</em>?</h1>
         <p class="lead">Stream or upload a call. ScamShield listens, shows exactly why it looks suspicious, and talks you through what to do next.</p>
         <div class="cta">
           <button id="btn-live" class="btn primary lg"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg>Start live call</button>
+          <button id="btn-record" class="btn tonal lg"><svg class="ic" aria-hidden="true"><use href="#i-record"/></svg><span id="record-label">Record a clip</span></button>
           <button id="btn-upload" class="btn tonal lg"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Upload a recording</button>
           <input id="file" type="file" accept=".wav,.mp3,.m4a,.webm,audio/*" hidden>
         </div>
-        <p class="hint">Or drop an audio file anywhere on this page · wav, mp3, m4a, webm · up to 5 minutes · <a href="/mic-test.html" style="color:inherit">Test your microphone</a></p>
+        <div class="mic-row">
+          <label>Microphone <select id="mic-home" class="select"><option value="">System default</option></select></label>
+          <button id="btn-check" class="btn text sm" type="button">Check it</button>
+          <span class="mic-meter wide" id="check-meter" hidden><i></i></span>
+          <span id="check-result" class="small" role="status"></span>
+        </div>
+        <p class="hint">Or drop an audio file anywhere on this page · wav, mp3, m4a, webm · up to 5 minutes · <a href="/mic-test.html" style="color:inherit">Full microphone test</a></p>
+      </div>
+
+      <div class="modules">
+        <button class="module" data-go="lab" type="button"><span class="module-ic"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="new">New</span><h3>Speech Lab</h3><p>Bury a known scam recording in noise, push it through a phone line or speed it up. Watch the spectrogram, pitch, MFCCs and fingerprint react.</p><span class="go">Open the lab →</span></button>
+        <button class="module green" data-go="words" type="button"><span class="module-ic"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span><span class="new">New</span><h3>Voice Commands</h3><p>Too shaken to type? Say “help me” or “report”. Recognised on this laptop by our own DTW and HMM pattern matcher, with no internet.</p><span class="go">Set up your voice →</span></button>
+        <button class="module alt" data-go="drill" type="button"><span class="module-ic"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><span class="new">New</span><h3>Scam Drill</h3><p>Listen to a call and decide: scam or genuine? Then see the truth, the evidence, and whether you beat ScamShield.</p><span class="go">Take the drill →</span></button>
       </div>
 
       <ul class="how" aria-label="How it checks a call">
@@ -111,6 +133,10 @@
           <span id="mic-meter" class="mic-meter" title="Microphone level" hidden><i></i></span>
           <h2 id="clip-title">Call</h2>
           <span id="clip-meta" class="muted"></span>
+        </div>
+        <div id="mic-live" class="mic-live" hidden>
+          <span id="mic-state" class="mic-state" role="status">Waiting for sound…</span>
+          <select id="mic-select" class="select" aria-label="Microphone"></select>
         </div>
         <div class="head-actions">
           <audio id="player" controls hidden></audio>
@@ -196,6 +222,154 @@
     </div>
   </section>
 
+  <!-- ============ SPEECH LAB ============ -->
+  <section id="tab-lab" class="view" role="tabpanel" hidden>
+    <div class="page-head"><h1>Speech Lab</h1><p class="lead">Damage a recording and watch every stage of the signal processing react. How badly can you wreck a known scam call before the fingerprint loses it?</p></div>
+    <div class="lab">
+      <aside class="card lab-controls">
+        <h3><span class="num">1</span>Pick audio</h3>
+        <select id="lab-source" class="select wide" aria-label="Recording"></select>
+        <div class="row">
+          <button id="lab-record" class="btn tonal sm" type="button"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><span id="lab-record-label">Record my voice</span></button>
+          <button id="lab-upload" class="btn text sm" type="button"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Upload</button>
+          <input id="lab-file" type="file" accept=".wav,.mp3,.m4a,.webm,audio/*" hidden>
+        </div>
+        <span class="mic-meter wide" id="lab-meter" hidden><i></i></span>
+        <label class="slider"><span>Start at <output id="o-lab-start"></output></span><input type="range" id="lab-start" min="0" max="30" step="0.5" value="0"></label>
+        <label class="slider"><span>Excerpt length <output id="o-lab-length"></output></span><input type="range" id="lab-length" min="2" max="15" step="0.5" value="10"></label>
+
+        <h3><span class="num">2</span>Damage it</h3>
+        <div class="presets" id="lab-presets"></div>
+        <label class="switch"><input type="checkbox" id="lab-phone"><span class="track"><span class="knob"></span></span><span>Phone line (300–3400 Hz)</span></label>
+        <label class="slider"><span>Background noise <output id="o-lab-noise"></output></span><input type="range" id="lab-noise" min="0" max="51" step="1" value="0"></label>
+        <label class="slider"><span>Speed, pitch shifts too <output id="o-lab-speed"></output></span><input type="range" id="lab-speed" min="85" max="115" step="1" value="100"></label>
+        <label class="slider"><span>Tempo, pitch kept <output id="o-lab-tempo"></output></span><input type="range" id="lab-tempo" min="85" max="115" step="1" value="100"></label>
+        <label class="slider"><span>Clipping <output id="o-lab-clip"></output></span><input type="range" id="lab-clip" min="0" max="95" step="5" value="0"></label>
+      </aside>
+
+      <div class="lab-main">
+        <article class="card lab-verdict" id="lab-verdict" data-state="idle" aria-live="polite">
+          <div class="lab-v-head">
+            <div><span class="lab-v-tag" id="lab-v-tag">Fingerprint</span><h2 id="lab-v-title">Choose a recording</h2><p class="muted" id="lab-v-sub">Move any slider and the whole analysis runs again.</p></div>
+            <div class="lab-v-num"><b id="lab-v-num">–</b><span id="lab-v-need">aligned hashes</span></div>
+          </div>
+          <div class="thr" aria-hidden="true"><i id="lab-thr-fill"></i><em id="lab-thr-mark" title="Detection threshold"></em></div>
+          <div class="lab-v-foot">
+            <audio id="lab-audio" controls></audio>
+            <button id="lab-judge" class="btn tonal sm" type="button" disabled><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg>Judge this version with full ScamShield</button>
+            <span class="chips" id="lab-stats"></span>
+          </div>
+        </article>
+
+        <article class="card lab-plots">
+          <header class="card-h"><h3>Signal, stage by stage</h3><span class="muted small" id="lab-readout">Hover to inspect · click to play from there</span></header>
+          <div class="plots" id="lab-plots">
+            <figure><figcaption>Waveform <small>speech found by our voice-activity detector is highlighted</small></figcaption><canvas id="lab-wave" class="cv"></canvas></figure>
+            <figure><figcaption>Spectrogram <small>dots are the fingerprint peaks · dashed lines mark the phone band</small></figcaption><canvas id="lab-spec" class="cv"></canvas></figure>
+            <figure><figcaption>Pitch (YIN) <small>fundamental frequency of voiced frames, 60–400 Hz</small></figcaption><canvas id="lab-pitch" class="cv"></canvas></figure>
+            <figure><figcaption>Energy and zero-crossing rate <small><i class="key a"></i>energy (dB) <i class="key b"></i>ZCR</small></figcaption><canvas id="lab-energy" class="cv"></canvas></figure>
+            <figure><figcaption>MFCC <small>13 coefficients, c0 at the bottom, each row scaled to its own range</small></figcaption><canvas id="lab-mfcc" class="cv"></canvas></figure>
+            <div class="cursor" id="lab-cursor" hidden></div>
+          </div>
+        </article>
+
+        <div class="duo">
+          <article class="card"><h3>Offset histogram</h3><p class="muted">Every shared hash votes for a time offset. A known recording makes one tall spike.</p><canvas id="lab-offset" class="cv offset" aria-label="Offset histogram"></canvas></article>
+          <article class="card"><h3>Your experiments</h3><p class="muted">The last few settings you tried.</p><div class="table-wrap"><table class="log"><thead><tr><th>Damage</th><th>Hashes</th><th>Result</th></tr></thead><tbody id="lab-log"><tr><td colspan="3" class="muted">Nothing yet.</td></tr></tbody></table></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VOICE COMMANDS ============ -->
+  <section id="tab-words" class="view" role="tabpanel" hidden>
+    <div class="page-head"><h1>Voice Commands</h1><p class="lead">Hands-free help during a suspicious call. Say a short command and ScamShield acts. It is recognised here by our own pattern matcher: no speech-to-text, no internet.</p></div>
+    <div class="lab">
+      <aside class="card lab-controls">
+        <h3><span class="num">1</span>Whose voice</h3>
+        <div class="seg-ctl" role="group" aria-label="Voice" id="words-who"><button type="button" data-p="mine" aria-pressed="true">My voice</button><button type="button" data-p="sample" aria-pressed="false">Sample voice</button></div>
+        <ul class="cmds" id="words-list"></ul>
+        <div class="row" id="words-mine-tools"><button type="button" class="btn text sm" id="words-clear">Delete my recordings</button></div>
+        <button type="button" class="btn tonal sm" id="words-check">Check the recordings</button>
+      </aside>
+      <div class="lab-main">
+        <article class="card words-say">
+          <h3><span class="num">2</span>Say a command</h3>
+          <p class="muted" id="words-hint">Loading…</p>
+          <div class="row">
+            <button type="button" id="words-mic" class="btn primary lg"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg>Say a command</button>
+            <span id="words-sample-tools" hidden><select id="words-sample" class="select" aria-label="Sample word"></select></span>
+            <button type="button" id="words-go-sample" class="btn primary" hidden><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play and recognise</button>
+            <span class="mic-meter wide" id="words-meter" hidden><i></i></span>
+          </div>
+          <p class="small" id="words-msg" role="status"></p>
+        </article>
+
+        <article class="card lab-verdict" id="words-result" data-state="idle" aria-live="polite">
+          <div><span class="lab-v-tag" id="words-r-tag">Result</span><div class="lab-v-head"><h2 id="words-r-title">Nothing said yet</h2></div><p class="muted" id="words-r-sub">The result and every processing stage appear here.</p></div>
+          <p class="tipbox" id="words-r-reply">Commands: why · help me · report · again · stop</p>
+        </article>
+
+        <div id="words-stages" class="words-stages" hidden>
+          <article class="card wide"><h3>Find the word</h3><p class="muted">A two-state hidden Markov model (silence, speech) decoded with the Viterbi algorithm marks the word (green lines). The orange bar is the simpler energy detector.</p><canvas id="words-wave" class="cv" aria-label="Waveform with detected word"></canvas></article>
+          <article class="card wide"><h3>Turn it into features</h3><p class="muted">39 numbers every 10 ms: 13 MFCCs, their rate of change (Δ) and acceleration (ΔΔ).</p><canvas id="words-feat" class="cv" aria-label="Feature matrix"></canvas></article>
+          <article class="card"><h3>Distance to your recordings</h3><p class="muted">Cepstral distortion after dynamic time warping. Smaller is closer.</p><div id="words-dist" class="bars"></div></article>
+          <article class="card"><h3>Time alignment (DTW)</h3><div class="presets" id="words-pick"></div><canvas id="words-dtw" class="cv" aria-label="Distance matrix and warping path"></canvas><p class="muted small" id="words-dtw-note"></p></article>
+          <article class="card wide"><h3>Second opinion: codebook + HMM</h3><div class="two"><div><div id="words-loglik" class="bars"></div><p class="muted small" id="words-hmm-note"></p></div><div><canvas id="words-states" class="cv" aria-label="Codebook symbols and HMM states"></canvas><p class="muted small">Top: codebook symbol of each frame (vector quantisation). Bottom: the HMM state path found by Viterbi.</p></div></div></article>
+          <article class="card wide"><h3>The vocal tract (LPC)</h3><p class="muted">Loudest 25 ms of the word. Grey: its spectrum. Orange: the all-pole model from linear prediction (Levinson-Durbin). Its peaks are the formants.</p><canvas id="words-lpc" class="cv" aria-label="LPC spectral envelope"></canvas><div class="chips" id="words-formants"></div></article>
+        </div>
+        <article class="card" id="words-measured"></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCAM DRILL ============ -->
+  <section id="tab-drill" class="view" role="tabpanel" hidden>
+    <div class="page-head"><h1>Scam Drill</h1><p class="lead">Listen to a call, decide before ScamShield shows its answer, and learn the tell-tale signs. The calls are synthetic voices with fictional details.</p></div>
+
+    <div id="drill-start" class="card drill-start">
+      <span class="module-ic big"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span>
+      <h2>Can you spot the scam?</h2>
+      <p class="muted">You hear a mix of scam and genuine calls. Decide as early as you like.</p>
+      <div class="seg-ctl" role="group" aria-label="Number of calls" id="drill-rounds"><button type="button" data-n="3" aria-pressed="false">3 calls</button><button type="button" data-n="5" aria-pressed="true">5 calls</button><button type="button" data-n="10" aria-pressed="false">10 calls</button></div>
+      <label class="switch" title="Synthetic English voices reading Hindi–English text: hard to follow, and the system's weakest area"><input type="checkbox" id="drill-hinglish"><span class="track"><span class="knob"></span></span><span>Include Hinglish calls (harder)</span></label>
+      <button id="drill-go" class="btn primary lg" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Start the drill</button>
+      <p class="hint" id="drill-best"></p>
+      <p class="hint" id="drill-error" role="alert"></p>
+    </div>
+
+    <div id="drill-game" class="drill-game" hidden>
+      <div class="drill-top">
+        <ol class="dots" id="drill-dots" aria-label="Progress"></ol>
+        <div class="scorebox"><span>You <b id="drill-you">0</b></span><span class="vs">vs</span><span>ScamShield <b id="drill-sys">0</b></span></div>
+      </div>
+      <article class="card drill-call">
+        <span class="muted" id="drill-title">Call 1</span>
+        <button id="drill-play" class="play-big" type="button" aria-label="Play call"><svg class="ic" aria-hidden="true"><use href="#i-play" id="drill-play-icon"/></svg></button>
+        <canvas id="drill-wave" class="cv drill-wave" aria-hidden="true"></canvas>
+        <div class="drill-prog"><i id="drill-bar"></i></div>
+        <span class="muted small" id="drill-time">0:00</span>
+        <div class="drill-choice" id="drill-choice">
+          <button type="button" class="choice scam" data-guess="scam"><svg class="ic" aria-hidden="true"><use href="#i-octagon"/></svg><b>Scam</b><small>press S</small></button>
+          <button type="button" class="choice legit" data-guess="legit"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><b>Genuine</b><small>press G</small></button>
+        </div>
+      </article>
+      <article class="card drill-reveal" id="drill-reveal" hidden aria-live="polite">
+        <div class="reveal-head" id="reveal-head"><h2 id="reveal-title"></h2><p id="reveal-sub"></p></div>
+        <div class="two">
+          <div><h4>ScamShield's verdict</h4><p id="reveal-system"></p><ul class="reasons" id="reveal-reasons"></ul></div>
+          <div><h4>Remember</h4><p id="reveal-tip" class="tipbox"></p></div>
+        </div>
+        <h4>What was said</h4>
+        <div class="transcript" id="reveal-transcript"></div>
+        <div class="row end"><button id="drill-open" class="btn text" type="button">Open the full analysis</button><button id="drill-next" class="btn primary" type="button">Next call</button></div>
+      </article>
+    </div>
+
+    <div id="drill-end" class="card drill-end" hidden></div>
+    <audio id="drill-audio" preload="auto"></audio>
+  </section>
+
   <!-- ============ UNDER THE HOOD ============ -->
   <section id="tab-pipeline" class="view" role="tabpanel" hidden>
     <div class="page-head"><h1>Under the hood</h1><p class="lead">How ScamShield reached its verdict for the current call, one stage at a time.</p></div>
@@ -223,6 +397,10 @@
   <span>Detects known and similar scams. Demo data is synthetic or staged. Not a substitute for calling your bank.</span>
 </footer>
 
+<script src="mic.js"></script>
 <script src="app.js"></script>
+<script src="lab.js"></script>
+<script src="drill.js"></script>
+<script src="words.js"></script>
 </body>
 </html>

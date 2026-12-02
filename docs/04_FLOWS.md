@@ -94,3 +94,5 @@ flowchart LR
 
 ## Risk level state machine (live)
 `safe → suspicious → high → scam`. Level can only go up within a call unless score stays below the lower threshold for ≥ 10 s (then step down one level). Alerts fire on upward transitions, debounced ≥ 5 s. Fingerprint hit above threshold jumps straight to `scam`.
+
+**Confirmation before high/scam** (a live call is judged on partial transcripts, and a genuine call can open like a scam). Without a fingerprint hit, the level is held at `suspicious` until one of: score ≥ 70 for 3 ticks in a row (a tick is 2 s of audio), score ≥ 85, or the call has ended with score ≥ 70. The constants are `ALERT_*` in `config.py`, chosen on dev 2 only by `scripts/tune_alerts.py`.

@@ -17,7 +17,7 @@ Listens to a phone call (uploaded recording or live microphone), decides whether
 ## How it works
 | Layer | What it does | Catches |
 |---|---|---|
-| **L1 Acoustic fingerprint** (from scratch) | own STFT → spectral peaks in 300–3400 Hz → anchor/target hashes → inverted index → **offset-histogram spike** | replayed / robocall audio, even through noise, telephone band, GSM codec, ±5% speed |
+| **L1 Acoustic fingerprint** (from scratch) | own STFT → spectral peaks in 300–3400 Hz → anchor/target hashes → inverted index → **offset-histogram spike** | replayed / robocall audio, even through noise, telephone band, GSM codec, ±5% tempo |
 | **L2 Script matching** | Whisper transcript → multilingual sentence embeddings vs known scam-script chunks + weighted red-flag lexicon (EN + romanised Hindi) with negation / safe-context handling | new voices and live callers using known scam scripts |
 | **L3 Voice cues** (from scratch) | YIN pitch, energy, ZCR, MFCC, pace, pauses | shown as context; not scored yet (no calibration data) |
 | **Fusion** | noisy-OR `100·(1 − Π(1 − wᵢsᵢ))`, fingerprint override, safe-context cap → `safe / suspicious / high / scam` + plain-language reasons | |
@@ -34,18 +34,20 @@ Full tables and caveats: **[docs/RESULTS.md](docs/RESULTS.md)** (generated from 
 | Scams caught (upload) | 98.8% (158/160) | 73.1% (117/160) | **92.3% (192/208)** |
 | False alarms on legit (upload) | 0% (0/96) | 0.8% (1/128) | **1.8% (2/112)** |
 | Wording-model AUC, English / Hinglish | 1.00 / 1.00 | 1.00 / 0.69 | **1.00 / 0.99** |
-| Live: scam streams alerted | 100% | 81% | 97% |
-| **Live: legit streams that raised an alert** | 0% | 22% | **36%** |
-| Live: new-voice alerts within 5 s of the first red-flag phrase | 75% | 98% | 91% |
+| Live: scam streams alerted | 100% | 78% | 89% |
+| **Live: legit streams that raised an alert** | 0% | 6% | **14%** |
+| … as in the submitted report | 0% | 22% | 36% |
+| Live: new-voice alerts within 5 s of the first red-flag phrase | 25% | 91% | 73% |
 
 Before the learned model, the same hand-written holdout scored **11%** scam recall (reworded scams were mostly missed) and the old test split 87.5% with 6.2% false alarms.
 
 **What this means, honestly.**
-- **Exact replays:** the fingerprint recognised every known recording through telephone band, GSM, noise down to 5 dB SNR and ±5% speed, with zero false matches on any split.
+- **Exact replays:** the fingerprint recognised every known recording through telephone band, GSM, noise down to 5 dB SNR and ±5% tempo change (pitch kept), with zero false matches on any split. Its blind spot is **pitch**: shifting a recording's pitch by a few percent defeats it (try it in the Speech Lab).
 - **Upload analysis generalises well** to unseen wording, voices and a different generator: about 92% of scams caught with about 2% false alarms on test 2. Weakest type: KYC/OTP (12 of 40 test-2 clips missed); Hinglish KYC/OTP and lottery remain hard on the hand-written holdout.
-- **Live mode raises false alerts on genuine calls** (36% of legit streams on test 2, 22% on the holdout; none on the library-script test split). A genuine call can start like a scam (a nurse reporting a child's fall sounds like "relative in trouble" until the reassurance arrives) and the live risk level only ever rises, so an early alert is never withdrawn. The upload path sees the whole call and does not have this problem. This is the most important thing to improve next.
+- **Live mode still raises some false alerts on genuine calls** (14% of legit streams on test 2, 6% on the holdout; none on the library-script test split). A genuine call can start like a scam, so an alert now needs confirmation (several strong checks in a row, a very strong score, a fingerprint match, or the end of the call), and an **ordinary-talk check** ignores the wording score for everyday conversation. Together they cut false alerts on test 2 from 36% to 14%, but word-based warnings come later and a few are lost. Both were designed after earlier live numbers had been seen, so these are not blind. On 78 hand-written everyday lines (text only) the wording model alone flags 11; with the check 1. Upload results are unchanged.
 - About two thirds of legit calls on test 2 land in the amber "be careful" band (not flagged), because calibration put the wording floor low.
 - Test 2 has no human speech: all audio is TTS, so real-call robustness is untested.
+- Evaluation numbers were measured with Whisper **base**; the app now defaults to **small** on the demo laptop (`WHISPER_MODEL` in `.env`), which made about 30% fewer word errors on a 48-clip comparison.
 
 **Other limitations.** Detects *known and similar* scams, not all scams. Live interception of phone calls is not possible on iOS/stock Android; the demo uses speakerphone/microphone or uploaded audio. Not a substitute for calling your bank.
 
@@ -73,9 +75,12 @@ python scripts/run_demo.py --offline   # agent uses offline grounded templates (
 ## Using it
 - **Upload** a recording (wav/mp3/m4a/webm) or drop it anywhere on the page.
 - **Play sample**: curated clips; with *as live call* ticked, the sample streams through the live WebSocket path at real-time speed (reliable demo fallback).
-- **● Live mic**: real-time analysis from the microphone (use headphones; the mic is muted while the agent speaks).
+- **Start live call**: real-time analysis from the microphone (pick the device on the page; use headphones; the mic is muted while the agent speaks). **Record a clip** records first and analyses afterwards. **Check it** shows whether the browser hears you.
 - **Agent**: hold 🎤 and ask, or type. Toggle 🔊 to mute.
-- **Pipeline** tab: offset histogram, stage timings, fusion components. **Results** tab: `summary.json` rendered as tables and plots.
+- **Under the hood** tab: offset histogram, stage timings, fusion components. **Evaluation** tab: `summary.json` rendered as tables and plots.
+- **Speech Lab** tab: take a known scam recording (or record your own voice), damage it (noise, phone band, speed, tempo, clipping) and watch the waveform + VAD, spectrogram + peaks, YIN pitch, energy/ZCR, MFCCs, offset histogram and fingerprint verdict react. Noise barely hurts the fingerprint; shifting the pitch by a few percent defeats it (hashes use exact frequency bins).
+- **Voice Commands** tab: hands-free help during a call. Record **why / help me / report / again / stop** in your own voice, then say one; recognised on the laptop by our own HMM speech detector, MFCC + Δ features, DTW, vector quantisation + HMM, with an LPC view. Measured on synthetic voices only ([docs/modules/recognition.md](docs/modules/recognition.md)).
+- **Scam Drill** tab: listen to calls, guess scam or genuine, then see the truth, a safety tip, and ScamShield's own verdict (right or wrong).
 
 ## Evaluate and test
 ```bash
@@ -83,22 +88,24 @@ PYTHONPATH=src python -m scamshield.eval.run_eval --split dev [--quick] [--no-li
 PYTHONPATH=src python -m scamshield.eval.run_eval --split test                       # ONCE, at the end
 python scripts/results_tables.py --split test                                       # Markdown tables for the report
 pytest -q                                                                           # data-dependent tests skip without data/
+python scripts/preflight.py --port 8000                                             # with the app running: checks every demo step
 ```
 
 ## Repo map
 ```
 src/scamshield/
   config.py schemas.py                         shared constants + Pydantic contracts (docs/03)
-  audio/        io, preprocess, vad            A
+  audio/        io, preprocess, vad, degrade   A
   fingerprint/  spectrogram, peaks, hashing, index, matcher, plots   A
   dsp/          features (MFCC, YIN, energy, ZCR)                    B
   understanding/ stt, script_match, redflags, voice_cues             B
   fusion/       risk                                                 B
   eval/         metrics, run_eval                                    B (+A for Layer 1)
   agent/        llm, prompts, tts, agent                             C
-  api/          main, routes, pipeline, viz, session (live), ws      C
-web/            index.html, app.js, styles.css, pcm-worklet.js       C
-scripts/        gen_tts, augment, check_data, build_library, run_demo, results_tables
+  recognition/  frontend, dtw, vq, hmm, lpc, commands (voice commands) B
+  api/          main, routes, pipeline, viz, session (live), ws, lab, drill   C
+web/            index.html, app.js, mic.js, lab.js, drill.js, styles.css, pcm-worklet.js   C
+scripts/        gen_tts, augment, gen_words, check_data, build_library, train_talk_gate, run_demo, preflight, results_tables
 docs/           design (00-09), modules/ (per-module notes), RESULTS.md, DEMO.md, architecture.svg
 data/, artifacts/   generated locally, gitignored
 ```

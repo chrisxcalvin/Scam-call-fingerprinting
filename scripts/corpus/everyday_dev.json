@@ -1,0 +1,2442 @@
+[
+ {
+  "id": "everyday_dev_0000",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "short",
+  "lang": "en",
+  "text": "Aarav, did you submit the DBMS lab file yet?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0001",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "short",
+  "lang": "en",
+  "text": "Yaar, I completely forgot about the internal viva tomorrow morning.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0002",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "short",
+  "lang": "en",
+  "text": "Prof. Sharma said, um, the project deadline is extended.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0003",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "short",
+  "lang": "en",
+  "text": "Priya, lend me your notes for the operating systems exam.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0004",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Hi guys, main Rahul hoon. Delhi se hu aur idhar BCA kar raha hu. Free time mein, um, coding aur football pasand hai. Nice meeting you all.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0005",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Hello, main Priya hoon. Aapke building mein 3BHK mein shift kiya hai. Main graphic designer hoon, aur baking kaafi shauk se karti hoon.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0006",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Hi, I am Amit. Main ek software engineer hoon, Bangalore se shift hua hu. Weekend pe trek karna aur, woh kya kehte hain, photography pasand hai.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0007",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Hi everyone, main Neha hoon. Economics padh rahi hu yahan college mein. Part-time content writing karti hu. Mujhe books padhna aur chai peena pasand hai.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0008",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "medium",
+  "lang": "en",
+  "text": "Arey Rahul, why are you coming so late from office everyday? Traffic in Bangalore is too much na, but still, dinner is getting cold on the table.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0009",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "medium",
+  "lang": "en",
+  "text": "Sunita, did you check the grocery list for the monthly stock? Make sure you add that good quality basmati rice from the local DMart nearby.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0010",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "medium",
+  "lang": "en",
+  "text": "Papa's BP was slightly high yesterday evening, so we should consult Dr. Sharma once before booking tickets for our trip to Haridwar next month.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0011",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "medium",
+  "lang": "en",
+  "text": "Diwali is coming up so fast yaar, we need to clean the entire house and order sweets from that famous shop in Connaught Place.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0012",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "short",
+  "lang": "hi",
+  "text": "Arre Rahul, happy birthday yaar! Party kab de raha hai?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0013",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "short",
+  "lang": "hi",
+  "text": "Arey wah, anniversary mubarak ho bhai! Cheers to many more.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0014",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "short",
+  "lang": "hi",
+  "text": "Don't worry about exam results, tu toh pass ho hi jayega.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0015",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "short",
+  "lang": "hi",
+  "text": "Get well soon yaar, hospital se jaldi ghar aa.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0016",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "short",
+  "lang": "hi",
+  "text": "Yaar, kal ka organic chemistry lab report complete hi nahi hua.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0017",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "short",
+  "lang": "hi",
+  "text": "Mujhe samajh nahi aa raha ki Professor Sharma ka assignment kaise start karun.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0018",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "short",
+  "lang": "hi",
+  "text": "Bro, mid-sem exams ke liye syllabus kitna zyada bada hai.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0019",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "short",
+  "lang": "hi",
+  "text": "Main library ja raha hoon, group project ka presentation banana hai.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0020",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "short",
+  "lang": "hi",
+  "text": "Arre yaar, childhood me woh cycle se girna... uff!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0021",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "short",
+  "lang": "hi",
+  "text": "Kal station pe train hi miss ho gayi yaar, kya karu?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0022",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "short",
+  "lang": "hi",
+  "text": "Main namak ki jagah sugar daal diya tea me, haha.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0023",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "short",
+  "lang": "hi",
+  "text": "That was literally the best birthday ever, kasam se!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0024",
+  "label": "legit",
+  "category": "someone describing their daily routine, a recipe, an exercise habit or a hobby",
+  "length": "short",
+  "lang": "en",
+  "text": "Actually, yesterday I went to Sarojini Nagar for shopping.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0025",
+  "label": "legit",
+  "category": "someone describing their daily routine, a recipe, an exercise habit or a hobby",
+  "length": "short",
+  "lang": "en",
+  "text": "First you have to add little bit haldi and salt.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0026",
+  "label": "legit",
+  "category": "someone describing their daily routine, a recipe, an exercise habit or a hobby",
+  "length": "short",
+  "lang": "en",
+  "text": "Morning time I usually walk in Cubbon Park with Sharmaji.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0027",
+  "label": "legit",
+  "category": "someone describing their daily routine, a recipe, an exercise habit or a hobby",
+  "length": "short",
+  "lang": "en",
+  "text": "Painting was my hobby, but now yaar, no time.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0028",
+  "label": "legit",
+  "category": "an office worker talking about meetings, deadlines, files or a software problem",
+  "length": "medium",
+  "lang": "en",
+  "text": "Arun, listen na, that Excel sheet for the Mumbai audit is fully hanging yaar. I tried closing it twice, but system is simply freezing completely. So irritating.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0029",
+  "label": "legit",
+  "category": "an office worker talking about meetings, deadlines, files or a software problem",
+  "length": "medium",
+  "lang": "en",
+  "text": "Priya told me yesterday itself that client meeting is postponed to Friday. But boss is still shouting in the group. I am telling you, total confusion only.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0030",
+  "label": "legit",
+  "category": "an office worker talking about meetings, deadlines, files or a software problem",
+  "length": "medium",
+  "lang": "en",
+  "text": "See, actually I wanted to upload those vendor files to the shared drive, fluctuating broadband connection created issue. Let me just hotspot from my phone and check.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0031",
+  "label": "legit",
+  "category": "an office worker talking about meetings, deadlines, files or a software problem",
+  "length": "medium",
+  "lang": "en",
+  "text": "Neha, are you there? Look, I am unable to trace that Pune project presentation on the desktop. Maybe Suresh saved it in some other folder, wait let me search.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0032",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "short",
+  "lang": "en",
+  "text": "Uh I am Priya, coming from Pune, studying biotech, you know?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0033",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "short",
+  "lang": "en",
+  "text": "Hi, I'm Rajesh, moved in from Delhi yesterday, working in IT.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0034",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "short",
+  "lang": "en",
+  "text": "Hello sir, I am Amit from Kolkata, MBA student, like reading.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0035",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "short",
+  "lang": "en",
+  "text": "Namaste, I'm Sunita, basically from Jaipur, teaching maths and painting.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0036",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "medium",
+  "lang": "en",
+  "text": "So we were going to Ooty, no? And yaar, my uncle forgot the entire bag of woolens at the Bangalore station itself. Imagine the shivering!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0037",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "medium",
+  "lang": "en",
+  "text": "Acha, listen. That day during recess, I accidentally ate Rahul's tiffin thinking it was mine. Only after finishing the aloo paratha I realized, oh god.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0038",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "medium",
+  "lang": "en",
+  "text": "HaiRam, when I was small in Patna, we used to climb this huge mango tree near our lane. Once my pants got totally torn, uff.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0039",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "medium",
+  "lang": "en",
+  "text": "Actually na, last year when I visited Mumbai for my interview, I boarded the wrong local train and reached Virar instead of Churchgate. Total confusion!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0040",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "short",
+  "lang": "en",
+  "text": "Hullo, table for four at Mainland China, Bandra please.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0041",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "short",
+  "lang": "en",
+  "text": "Bhaiya, ek masala dosa aur filter coffee jaldi dena.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0042",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "short",
+  "lang": "en",
+  "text": "Madam, woh washing machine ka drum na, thoda awaz kar raha hai.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0043",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "short",
+  "lang": "en",
+  "text": "Excuse me, I want to return this NCERT maths book na.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0044",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "long",
+  "lang": "en",
+  "text": "Arey Papa, traffic was just too much today near the Silk Board junction, you know? Office got over at six, but auto drivers were simply refusing to go towards Indiranagar. I told Rahul not to wait for dinner, but he must have eaten something outside. Anyway, I am just reaching home now, very tired.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0045",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "long",
+  "lang": "en",
+  "text": "Sunita, did you check the grocery list for Diwali? We need at least five kilo of sugar and some good quality almonds from that shop in Karol Bagh. Also, Sharma ji said he will bring the fresh marigold flowers by tomorrow morning itself. Let us make sure the living room lights are working properly.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0046",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "long",
+  "lang": "en",
+  "text": "Arun beta, your BP machine is showing slightly high readings since yesterday afternoon. Did you take the medicine after lunch or did you forget again? You must reduce having too much salt in your dal. I am telling you, take proper rest and do not stress about the office presentation so much.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0047",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "long",
+  "lang": "en",
+  "text": "Next month we are finally planning that trip to Ooty with the whole family, na. Priya booked the tickets through IRCTC yesterday itself, so train journey is sorted. But we need to buy some warm woolen sweaters before leaving because Bangalore weather is already turning quite chilly in the evenings, yaar.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0048",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "long",
+  "lang": "en",
+  "text": "Hey Rahul! Are you coming for the match this Sunday at the club ground? Vikram is bringing his car, so we can all pool in together. Actually wait, let me check with Priya first because she said something about going to her aunt's place in Bandra. Anyway, give me a call back once you reach home, yaar. We need to finalize the biryani order too, otherwise it will be too late.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0049",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "long",
+  "lang": "en",
+  "text": "Yaar, I was thinking we should definitely try that new South Indian place near Koramangala this Saturday. My cousin went there last week and he was going gaga over their filter coffee and ghee roast dosa. What do you say? We can meet around eleven, and then maybe catch a movie if time permits. Let me know if you are free, otherwise we can push it to next week.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0050",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "long",
+  "lang": "en",
+  "text": "Arre Sunita, listen na! Are we still driving down to Nandi Hills tomorrow morning or what? Karthik is saying the weather forecast is showing some rain, so he wants to cancel. But honestly, a little drizzle makes the hills look so beautiful, no? Let's not cancel so easily. Call me when you get free from office and we will decide the final pickup time.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0051",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "long",
+  "lang": "en",
+  "text": "So yesterday we went to see that new Hindi movie at PVR, and honestly speaking, it was total time pass. Nothing great, but Arjun wanted to watch it so we just went along. After that we had some amazing pav bhaji from that street stall near the station. You know the one na, opposite the old temple? Next time we all must go there together for dinner.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0052",
+  "label": "legit",
+  "category": "someone asking for or giving directions, or asking a stranger for help politely",
+  "length": "long",
+  "lang": "en",
+  "text": "Excuse me, actually I am trying to find this new Metro station near Connaught Place. I thought it was just opposite the Hanuman Temple, but I think I missed the turn somewhere near the circle. Do you have any idea which lane I should take? I am getting a bit confused with all these ongoing roadworks actually.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0053",
+  "label": "legit",
+  "category": "someone asking for or giving directions, or asking a stranger for help politely",
+  "length": "long",
+  "lang": "en",
+  "text": "Namaste ji, can you please tell me where the best place is to buy fresh mithai around here? My niece's birthday is tomorrow, and my daughter told me there is a very famous sweet shop near the main crossing in Lajpat Nagar, but I am completely new to this block.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0054",
+  "label": "legit",
+  "category": "someone asking for or giving directions, or asking a stranger for help politely",
+  "length": "long",
+  "lang": "en",
+  "text": "Suniyega bhaiyya, just one minute. Do you know where the post office is located in this sector? I need to drop off some important documents before it closes for lunch, but my GPS is showing some weird route through the residential lanes.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0055",
+  "label": "legit",
+  "category": "someone asking for or giving directions, or asking a stranger for help politely",
+  "length": "long",
+  "lang": "en",
+  "text": "Excuse me, sorry to bother you, but could you help me out with the bus timings for Noida? I have been standing here near the Kashmiri Gate stop for almost twenty minutes, and the board is not showing anything clearly because of the dust.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0056",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Yaar kal hi mera salary day tha, toh maine socha saara bill split kar dete hain, but mera phone hi band ho gaya tha uss waqt.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0057",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Wo police station ke paas wala ATM na, wahi par mera debit card atak gaya tha. Subah bank jaake hi kuch ho payega ab toh.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0058",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Bhai woh Amazon wala parcel aa gaya hai, par delivery boy bol raha tha ki change nahi hai, toh maine online hi bhej diya.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0059",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Sun na, kal wo bank jaane se pehle ek baar police station ke saamne rukh jana, mujhe ek chhota sa form collect karna hai.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0060",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Jab main chota tha, toh bachpan mein hum log roz cycle pe race lagate the. Ek baar toh main naali mein hi gir gaya tha, yaar kya din the woh.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0061",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Kal pata hai kya hua, main station ke liye late ho gaya. Uber wala raste mein hi confuse ho gaya, aur meri train bas chutne hi wali thi.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0062",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Main na coffee banane gaya tha, aur gusse mein salt daal diya sugar ki jagah. Pehla sip liya toh bhai, muh ka taste hi kharab ho gaya.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0063",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Last Sunday itni achhi dhoop thi, hum sab picnic gaye. Wahan ek stray dog ne mera pura sandwich hi chheen liya, badi hasi aayi thi.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0064",
+  "label": "legit",
+  "category": "someone giving an opinion about phones, traffic, weather, education or a recent match",
+  "length": "short",
+  "lang": "en",
+  "text": "Arre Rahul, this mobile battery is draining so fast na.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0065",
+  "label": "legit",
+  "category": "someone giving an opinion about phones, traffic, weather, education or a recent match",
+  "length": "short",
+  "lang": "en",
+  "text": "Bro, Bangalore traffic is becoming too much these days.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0066",
+  "label": "legit",
+  "category": "someone giving an opinion about phones, traffic, weather, education or a recent match",
+  "length": "short",
+  "lang": "en",
+  "text": "Sunil sir's physics class was actually quite boring today.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0067",
+  "label": "legit",
+  "category": "someone giving an opinion about phones, traffic, weather, education or a recent match",
+  "length": "short",
+  "lang": "en",
+  "text": "Chennai weather is getting very humid, yaar.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0068",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "medium",
+  "lang": "en",
+  "text": "Arey Rahul beta, many many happy returns of the day! Arre, twenty-five already? Time flies yaar. Have a great party with your Bangalore friends, okay?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0069",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "medium",
+  "lang": "en",
+  "text": "Pooja di, wishing you both a very happy wedding anniversary! Twenty years, wah! God bless you and your family with lots of happiness and good health.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0070",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "medium",
+  "lang": "en",
+  "text": "Hello beta Priya, heard you topped your college finals in Delhi! So proud of you. Let's plan some celebration sweet soon once you come home.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0071",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "medium",
+  "lang": "en",
+  "text": "Arre Sharma ji, heard you were down with fever last week. Please take proper rest and drink lots of warm water. Get well soon, ji!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0072",
+  "label": "legit",
+  "category": "someone giving an opinion about phones, traffic, weather, education or a recent match",
+  "length": "medium",
+  "lang": "en",
+  "text": "Arey, Bangalore traffic is becoming too much yaar. Today morning I got stuck near Silk Board for one hour, totally waste of time only.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0073",
+  "label": "legit",
+  "category": "someone giving an opinion about phones, traffic, weather, education or a recent match",
+  "length": "medium",
+  "lang": "en",
+  "text": "That India-Australia match last night was simply super! Virat played like a champion, no? But fielding was a bit loose in the middle overs.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0074",
+  "label": "legit",
+  "category": "someone giving an opinion about phones, traffic, weather, education or a recent match",
+  "length": "medium",
+  "lang": "en",
+  "text": "My son's school fees have increased again this year. Delhi Public School people are charging lakhs, and still we have to pay extra for everything.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0075",
+  "label": "legit",
+  "category": "someone giving an opinion about phones, traffic, weather, education or a recent match",
+  "length": "medium",
+  "lang": "en",
+  "text": "Nowadays these smartphones have become too costly. Apple and Samsung are charging one lakh rupees, but battery life is still not up to the mark.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0076",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Yaar, kal ka match dekha kya? Rohit ne kya mast batting ki, matlab unbelievable tha! Soch rahe the is weekend par na wohi naya wala cafe try karein.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0077",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Sun na, woh movie Oppenheimer ka kya scene hai? Tune dekha kya? Mujhe toh lagta hai booking pehle hi karni padegi, warna tickets nahi milengi.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0078",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Arre yaar, mujhe na kuch samajh nahi aa raha ki lunch mein kya order karein. Pizza ya phir... wait, tujhe Domino's khana hai ya Burger King?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0079",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Bhai, sun, agar hum Saturday ko trip pe gaye, toh morning mein hi nikalna padega. Traffic bahut milta hai warna, you know how it is.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0080",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "short",
+  "lang": "en",
+  "text": "Acha, so we missed the last bus to Pune.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0081",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "short",
+  "lang": "en",
+  "text": "That day in Delhi, na, my cycle got flat.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0082",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "short",
+  "lang": "en",
+  "text": "Beta, I totally forgot the keys inside the house.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0083",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "short",
+  "lang": "en",
+  "text": "Arre, we reached Shimla and it started snowing heavily!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0084",
+  "label": "legit",
+  "category": "someone describing their daily routine, a recipe, an exercise habit or a hobby",
+  "length": "medium",
+  "lang": "en",
+  "text": "Actually everyday morning I wake up around six, you know. Then I go for a small walk near Cubbon Park, come back, have my filter coffee, and start office cab.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0085",
+  "label": "legit",
+  "category": "someone describing their daily routine, a recipe, an exercise habit or a hobby",
+  "length": "medium",
+  "lang": "en",
+  "text": "First you take some oil, put mustard seeds, curry leaves, then add chopped onions. Ah wait, don't forget the green chillies before tomatoes, otherwise taste won't come proper na.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0086",
+  "label": "legit",
+  "category": "someone describing their daily routine, a recipe, an exercise habit or a hobby",
+  "length": "medium",
+  "lang": "en",
+  "text": "So basically I go to the gym in Indiranagar three days a week. Mostly do cardio and some weights, but sometimes I feel so lazy that I just skip and sleep.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0087",
+  "label": "legit",
+  "category": "someone describing their daily routine, a recipe, an exercise habit or a hobby",
+  "length": "medium",
+  "lang": "en",
+  "text": "Actually stamp collecting is my childhood hobby, you know. Whenever uncle sends letters from abroad, I carefully cut them out. Now I have big album full of old British India ones.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0088",
+  "label": "legit",
+  "category": "someone asking for or giving directions, or asking a stranger for help politely",
+  "length": "medium",
+  "lang": "en",
+  "text": "Excuse me, actually I am trying to reach the SBI branch in Koramangala. Is this the right road, or should I take a left from the signal?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0089",
+  "label": "legit",
+  "category": "someone asking for or giving directions, or asking a stranger for help politely",
+  "length": "medium",
+  "lang": "en",
+  "text": "Sunil bhai, just one small doubt. Where is the nearest metro station from here? Is it walkable distance or do I need to get an auto?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0090",
+  "label": "legit",
+  "category": "someone asking for or giving directions, or asking a stranger for help politely",
+  "length": "medium",
+  "lang": "en",
+  "text": "Namaste madam, sorry to disturb you. Can you please tell me if this bus goes towards MG Road? I got confused seeing the board.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0091",
+  "label": "legit",
+  "category": "someone asking for or giving directions, or asking a stranger for help politely",
+  "length": "medium",
+  "lang": "en",
+  "text": "Excuse me, I am looking for Sharma Book Depot in Connaught Place. Actually my phone battery died, so I am asking for directions.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0092",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "medium",
+  "lang": "en",
+  "text": "Acha suno, kal salary day hai na, toh office ke baad woh Axis Bank wala ATM chalenge. Mujhe kuch cash nikalna hai yaar.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0093",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "medium",
+  "lang": "en",
+  "text": "Arre Priya, woh police station ke paas wali gali mein na, ek naya parcel deliver hua hai. Pata nahi Amazon se kya mangwaya tha.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0094",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "medium",
+  "lang": "en",
+  "text": "Rohan bhai, yeh dinner ka bill split kar lete hain. Mere paas change nahi hai, main tujhe PhonePe kar deta hoon ek minute ruko.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0095",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "medium",
+  "lang": "en",
+  "text": "Mera phone na pata nahi kyon achanak band ho gaya tha subah. Phir maine HDFC Bank ki app kholne ki koshish ki toh...",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0096",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "short",
+  "lang": "hi",
+  "text": "Yaar, kal matching pizza order karein kya?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0097",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "short",
+  "lang": "hi",
+  "text": "Arre Rahul, woh movie toh totally boring thi.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0098",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "short",
+  "lang": "hi",
+  "text": "Weekend pe Goa ka plan banate hain!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0099",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "short",
+  "lang": "hi",
+  "text": "Match toh yaar last over me haar gaye.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0100",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "short",
+  "lang": "hi",
+  "text": "Yaar kal hi salary day hai, let's split the bill.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0101",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "short",
+  "lang": "hi",
+  "text": "Wo police station ke paas wala ATM kharab tha.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0102",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "short",
+  "lang": "hi",
+  "text": "Amazon ka parcel aa gaya, but main busy hoon.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0103",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "short",
+  "lang": "hi",
+  "text": "Mera phone silent pe tha, bank ka call miss ho gaya.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0104",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "short",
+  "lang": "en",
+  "text": "Yaar, my salary finally credited after visiting the SBI branch today.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0105",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "short",
+  "lang": "en",
+  "text": "Let us just use Google Pay to split the restaurant bill.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0106",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "short",
+  "lang": "en",
+  "text": "The delivery guy left my Amazon parcel near the local police station.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0107",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "short",
+  "lang": "en",
+  "text": "Arre, my new smartphone screen got cracked just yesterday.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0108",
+  "label": "legit",
+  "category": "answers a candidate gives in a job or admission interview",
+  "length": "long",
+  "lang": "en",
+  "text": "Yeah, so after completing my graduation from Delhi University, actually I was working with this small-scale firm in Noida for about two years. There I mostly handled client communications and backend operations. But honestly, I always felt I wanted to explore the analytics side more deeply. That is why, when I saw this role at your Bangalore office, I felt it was the right time to make that shift, you know?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0109",
+  "label": "legit",
+  "category": "answers a candidate gives in a job or admission interview",
+  "length": "long",
+  "lang": "en",
+  "text": "Well, leading that fest committee in college taught me a lot about managing pressure. Like last year during our annual tech symposium, the main keynote speaker cancelled just two hours before the event. I had to coordinate with the local department heads instantly to arrange a panel discussion instead. It was quite chaotic, um, but we managed to pull it off successfully without letting the audience notice any glitch at all.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0110",
+  "label": "legit",
+  "category": "answers a candidate gives in a job or admission interview",
+  "length": "long",
+  "lang": "en",
+  "text": "Frankly speaking, my greatest strength is adaptability. Coming from a background in mechanical engineering and then moving into digital marketing wasn't easy. I had to learn tools like Google Analytics and SEO completely on my own through online courses while managing my final year projects. So, picking up new software or processes is something I am very comfortable with now, whether it is CRM tools or basic Python.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0111",
+  "label": "legit",
+  "category": "answers a candidate gives in a job or admission interview",
+  "length": "long",
+  "lang": "en",
+  "text": "Right, so in my previous internship at Pune, my primary responsibility was preparing weekly financial reports for the senior management. Sometimes the data from different regional branches used to come in very late, which delayed the whole process. So I took the initiative to create a standardized Excel template and shared it with everyone. It actually reduced the turnaround time by nearly two days every single month, which my manager really appreciated.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0112",
+  "label": "legit",
+  "category": "an office worker talking about meetings, deadlines, files or a software problem",
+  "length": "long",
+  "lang": "en",
+  "text": "Yeah, hi Rahul, I am just looking at the quarterly report right now. Actually, the Excel file is acting a bit weird, you know? Like, half the macros aren't running properly since the morning update. I tried restarting my laptop twice already, but no luck. Anyway, can we push our sync to afternoon? I need to fix this formatting before I send it to Priya.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0113",
+  "label": "legit",
+  "category": "an office worker talking about meetings, deadlines, files or a software problem",
+  "length": "long",
+  "lang": "en",
+  "text": "Hello? Haan, Suresh bhai, listen. I am stuck with this client presentation for the Bangalore project. The deadline is tomorrow morning, but my system crashed just now while saving the slides. All the final charts are gone, arre yaar! Can you please check if the backup is there on the shared network drive? Let me know na as soon as possible.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0114",
+  "label": "legit",
+  "category": "an office worker talking about meetings, deadlines, files or a software problem",
+  "length": "long",
+  "lang": "en",
+  "text": "Uh, excuse me, Anita? Do you have a moment? I was trying to upload the vendor invoices to the new portal, but the login page keeps throwing some random error code. I already cleared my browser cache and everything. Is the server down for maintenance today, or is it just my machine? Because if it doesn't work, we might miss today's payout window.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0115",
+  "label": "legit",
+  "category": "an office worker talking about meetings, deadlines, files or a software problem",
+  "length": "long",
+  "lang": "en",
+  "text": "Arre Srinivas, good you called. I wanted to discuss the sprint backlog. We have too many tickets open and honestly, I don't think we can finish testing the login module by Friday. Half the team is on leave due to the festival next week. Let's talk to the manager in the daily standup and see if we can defer the deployment to next month.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0116",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "medium",
+  "lang": "en",
+  "text": "Hi everyone, I am Priya Sharma, basically from Jaipur. I'm currently studying literature here, and, uh, in my free time, I really like classical dancing and reading old poetry.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0117",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "medium",
+  "lang": "en",
+  "text": "Hello there, I'm Rajesh Kumar. Moved into flat four yesterday from Patna. I work as a software engineer at a startup. Well, I mostly just like watching cricket and resting.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0118",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "medium",
+  "lang": "en",
+  "text": "Good morning, ma'am. My name is Sneha Menon, coming from Kochi. I'm pursuing my masters in economics, and, you know, sketching portraits is something I do whenever I'm free.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0119",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "medium",
+  "lang": "en",
+  "text": "Hi, I'm Amit Patel, originally from Ahmedabad. I'm working as a digital marketer now. Oh, and outside of work, I'm kind of obsessed with street photography and cooking Gujarati snacks.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0120",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "short",
+  "lang": "en",
+  "text": "Happy birthday, Rahul beta! Long life and success to you.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0121",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "short",
+  "lang": "en",
+  "text": "Arrey Priya, many many happy returns of the day na!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0122",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "short",
+  "lang": "en",
+  "text": "Get well soon, Uncle. Come back home to Kolkata quickly.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0123",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "short",
+  "lang": "en",
+  "text": "Beta, so proud of your exam marks! Party lenge beta.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0124",
+  "label": "legit",
+  "category": "a short speech or presentation opening at college, a cultural event or a team meeting",
+  "length": "short",
+  "lang": "en",
+  "text": "Good morning friends, today at IIT Delhi we are...",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0125",
+  "label": "legit",
+  "category": "a short speech or presentation opening at college, a cultural event or a team meeting",
+  "length": "short",
+  "lang": "en",
+  "text": "Welcome everyone to the annual Bengaluru tech fest, hope...",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0126",
+  "label": "legit",
+  "category": "a short speech or presentation opening at college, a cultural event or a team meeting",
+  "length": "short",
+  "lang": "en",
+  "text": "Um, hello team, let us start this weekly status...",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0127",
+  "label": "legit",
+  "category": "a short speech or presentation opening at college, a cultural event or a team meeting",
+  "length": "short",
+  "lang": "en",
+  "text": "Respected principal sir, teachers, and my dear friends, today...",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0128",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Arey Rahul, happy birthday yaar! Party kab de raha hai fir? Aur sun, hope this year brings you loads of success. Have a blast!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0129",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Pooja, wishing you a very happy anniversary! Tum dono ki jodi na ekdum mast lagti hai. Nazar na lage. Enjoy your special day!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0130",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Bhai, tension mat le, exam result jo bhi aaye, mehnat toh tune puri ki thi na. Chal, chill kar aur get well soon from this cold.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0131",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Sunita ji, suna aapki tabiyat thodi theek nahi hai. Please take proper rest, medicine time pe lo, and jaldi se get well soon!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0132",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Arre Rahul, aaj traffic bahut zyada tha yaar, isliye ghar aane mein thoda late ho gaya. Khana garam hai kya?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0133",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Sun, woh super market se na ek litre milk aur thoda fresh vegetables lete aana, ghar pe khatam ho gaya hai.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0134",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Doctor ne bola hai ki thoda rest karo aur fried food avoid karo, par mera mann hi nahi manta yaar.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0135",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Diwali aa rahi hai, soch rahe hain is baar puri family ke sath Goa ya phir Shimla trip ka plan banayein.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0136",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "long",
+  "lang": "en",
+  "text": "Yaara, honestly I am so stressed about this DBMS project. Like, Professor Sharma gave us this massive schema to implement by Friday, and half my group is not even responding on WhatsApp. Priya was supposed to handle the backend queries, but she went to her hometown for some wedding. I don't know yaar, I might just pull an all-nighter at the hostel mess with some extra strong chai and finish the whole thing myself before submission.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0137",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "long",
+  "lang": "en",
+  "text": "Bro, did you check the timetable for the mid-terms next week? Operating Systems is on Monday morning, and I have barely opened the textbook. That guy Kapoor, no, he literally tests us on things he never even taught in the lectures. I am planning to go to the Central Library near the main gate tonight. If you want, we can sit together and try to solve those previous years' question papers. Let me know by evening.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0138",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "long",
+  "lang": "en",
+  "text": "Actually, the physics lab manual submission is tomorrow at 2 PM, and my reading for the diffraction experiment is completely off. I tried asking Rahul for his rough notes, but he left his bag in the metro yesterday. Arre yaar, why do these professors always keep deadlines right after the weekend? Now I have to rush to the department block, catch the lab assistant, and somehow fudge the calculations before the viva starts.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0139",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "long",
+  "lang": "en",
+  "text": "See, the thing is, microprocessors assignment is due, but my laptop charger stopped working this morning. I tried borrowing one from the seniors in the third year block, but nobody had the same model for my Dell. So now I am sitting in the computer center near the food court, trying to debug my assembly language code on these ancient systems. The keyboard is so sticky, it's driving me crazy, man.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0140",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "medium",
+  "lang": "en",
+  "text": "Arre Rahul, are you coming for the match on Sunday? We thought we will take an auto to the stadium... actually wait, let's just book an Ola, na?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0141",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "medium",
+  "lang": "en",
+  "text": "Yaar, yesterday we went to that new Punjabi dhaba in Koramangala. The butter chicken was super spicy, but honestly, naan was a bit hard. What about you?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0142",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "medium",
+  "lang": "en",
+  "text": "Sunil bhai was saying we should plan a trip to Nandi Hills this weekend. Catch the sunrise, you know? But yaar, waking up at four in the morning is too much.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0143",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "medium",
+  "lang": "en",
+  "text": "Haan, Priya, I watched that new movie on Netflix last night. It was okay-okay only, predictable story line... oh wait, did you feed my cat before coming?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0144",
+  "label": "legit",
+  "category": "answers a candidate gives in a job or admission interview",
+  "length": "short",
+  "lang": "en",
+  "text": "Actually, I worked at TCS in Pune for two years.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0145",
+  "label": "legit",
+  "category": "answers a candidate gives in a job or admission interview",
+  "length": "short",
+  "lang": "en",
+  "text": "You know, handling clients was tough... um, in the beginning.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0146",
+  "label": "legit",
+  "category": "answers a candidate gives in a job or admission interview",
+  "length": "short",
+  "lang": "en",
+  "text": "Well, I graduated from Delhi University last June, basically.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0147",
+  "label": "legit",
+  "category": "answers a candidate gives in a job or admission interview",
+  "length": "short",
+  "lang": "en",
+  "text": "My strength is teamwork, like when we did the college fest.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0148",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "short",
+  "lang": "hi",
+  "text": "Arrey traffic mein fas gaya tha, isliye thoda late ho gaya.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0149",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "short",
+  "lang": "hi",
+  "text": "Wo grocery list kahan rakhi hai, milk bhi toh lana hai.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0150",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "short",
+  "lang": "hi",
+  "text": "Pata nahi subah se yeh headache kyon nahi jaa raha.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0151",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "short",
+  "lang": "hi",
+  "text": "Diwali ki shopping ke liye weekend pe chalna padega.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0152",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "long",
+  "lang": "en",
+  "text": "Yaar, today morning itself my salary got credited, finally! So much tension was there because rent was pending. Then na, I quickly transferred some amount to my landlord through the bank app. But wait, yesterday only my phone was acting so funny, hanging and all. Anyway, now we can go out for dinner na. Let's call Rajesh also, he was saying he wants to try that new dosa place in Indiranagar.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0153",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "long",
+  "lang": "en",
+  "text": "Hello Priya? Haan, I am telling you only. That parcel from Amazon finally came, no? Delivery guy was shouting downstairs because gate number was locked. I had ordered those cotton kurtis for the pooja next week. But seriously yaar, returning anything online is such a big headache now. Last time I went to SBI branch near the market to update passbook, line was so long na, I just came back home.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0154",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "long",
+  "lang": "en",
+  "text": "Actually, near our lane only that new police station has opened na, behind the big Mother Dairy booth. Very convenient for getting passport verification done, my cousin told me. But parking issue is too much there. By the way, yesterday we went to CCD for coffee and when the bill came, nobody had change! Everyone was scanning QR code of course, but server was down for ten minutes. Such awkward situation it was.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0155",
+  "label": "legit",
+  "category": "talk that honestly mentions money, banks, police, parcels or phones in daily life (splitting a bill, salary day, a police station near home, a parcel that arrived)",
+  "length": "long",
+  "lang": "en",
+  "text": "Arre Rahul, listen na. Yesterday when I was coming back from office in metro, my phone battery died completely. Total panic! Because I had to pay the auto driver via UPI na, and I had zero cash in my wallet. Luckily one aunty gave me fifty rupees change when I asked. Otherwise I don't know what I would have done. From tomorrow I am keeping emergency cash, finished.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0156",
+  "label": "legit",
+  "category": "a short speech or presentation opening at college, a cultural event or a team meeting",
+  "length": "long",
+  "lang": "en",
+  "text": "Good morning everyone, and uh welcome to today's seminar on renewable energy at St. Xavier's College. I am Professor Sharma, and honestly, seeing this packed auditorium in Mumbai makes me so happy. We have speakers from all over coming in today, like Dr. Patel from IIT Delhi. Before we actually jump into the technical stuff, I just wanted to say a quick thank you to the organizing committee who worked literally day and night. So, yeah, let's have a great session.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0157",
+  "label": "legit",
+  "category": "a short speech or presentation opening at college, a cultural event or a team meeting",
+  "length": "long",
+  "lang": "en",
+  "text": "Namaste and welcome to the annual Pune Lit Fest. I am Sunita, and I'm totally thrilled to see such a vibrant crowd here at the Fergusson College grounds. Books have always, you know, connected us in ways nothing else can. Today we have a wonderful lineup of authors, starting with Vikram Chandra. Before we begin, I must thank our sponsors for supporting local arts. Please grab a cup of cutting chai outside and settle in.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0158",
+  "label": "legit",
+  "category": "a short speech or presentation opening at college, a cultural event or a team meeting",
+  "length": "long",
+  "lang": "en",
+  "text": "Hi team, thanks for joining the sprint planning call on such short notice. I know we are all working from home across Bangalore and Hyderabad, but, uh, let's try to wrap this up quickly. Rahul, did you get a chance to look at the client feedback from yesterday? Wait, actually, let's hold that thought until Priya joins. Anyway, overall progress has been quite good this week, especially considering the festive holidays coming up.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0159",
+  "label": "legit",
+  "category": "a short speech or presentation opening at college, a cultural event or a team meeting",
+  "length": "long",
+  "lang": "en",
+  "text": "Good evening ladies and gentlemen, and a warm welcome to the Bengal Club's annual Rabindra Sangeet evening here in Kolkata. My name is Amitava, and I am honored to host this cultural program. Music truly transcends boundaries, doesn't it? We have brilliant performances lined up by our youth wing. Before the first song, I just want to remind everyone to please keep your mobile phones on silent mode. Thank you, and enjoy the soulful melodies.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0160",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "short",
+  "lang": "hi",
+  "text": "Hi guys, main Rahul hoon, Delhi se, data science padh raha hoon.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0161",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "short",
+  "lang": "hi",
+  "text": "Hello everyone, I am Priya, software engineer and chai lover.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0162",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "short",
+  "lang": "hi",
+  "text": "Hey, main Kabir hoon, naya neighbour... photography kaafi pasand hai.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0163",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "short",
+  "lang": "hi",
+  "text": "Um hi, I'm Anita, MBA student aur weekend pe painting karti hoon.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0164",
+  "label": "legit",
+  "category": "an office worker talking about meetings, deadlines, files or a software problem",
+  "length": "short",
+  "lang": "en",
+  "text": "Arre Rahul, where is that Mumbai client file gone yaar?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0165",
+  "label": "legit",
+  "category": "an office worker talking about meetings, deadlines, files or a software problem",
+  "length": "short",
+  "lang": "en",
+  "text": "Acha suno, can we postpone this sync call to post-lunch?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0166",
+  "label": "legit",
+  "category": "an office worker talking about meetings, deadlines, files or a software problem",
+  "length": "short",
+  "lang": "en",
+  "text": "Yaar Priya, my laptop is hanging so much during these Teams calls.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0167",
+  "label": "legit",
+  "category": "an office worker talking about meetings, deadlines, files or a software problem",
+  "length": "short",
+  "lang": "en",
+  "text": "Boss is asking for the quarterly report by evening only.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0168",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "short",
+  "lang": "hi",
+  "text": "Bhaiya, ek chicken roll pack kar dena, thoda spicy.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0169",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "short",
+  "lang": "hi",
+  "text": "Hello, mujhe kal raat ke liye table book karni thi.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0170",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "short",
+  "lang": "hi",
+  "text": "Excuse me, mera phone screen thoda flicker kar raha hai.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0171",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "short",
+  "lang": "hi",
+  "text": "Library book return karni thi, late fine kitna hai?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0172",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "long",
+  "lang": "en",
+  "text": "Yeah, hi, I actually wanted to book two tickets for the movie playing this evening at PVR in Forum Mall. Is the seven o'clock show still having seats together, or is it mostly filled up? Actually wait, let me check with my friend first... no, just go ahead and book middle row if it's available. I can pay via UPI right now. My name is Rajesh Kumar, phone number is nine eight seven six five four three two one zero. Thanks a lot.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0173",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "long",
+  "lang": "en",
+  "text": "Hello, good afternoon. I came to return these two books I borrowed last week from the central library near MG Road. One is a history textbook and the other is a novel by Chetan Bhagat. Ah, let me check my bag... oh wait, I think I left the bookmark inside the other one, but anyway, here is my library card. Also, can I renew another book online, or do I need to bring it physically? Please let me know the procedure.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0174",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "long",
+  "lang": "en",
+  "text": "Hi, I'm calling from Koramangala. My IFB washing machine has stopped spinning properly since yesterday morning. It's making a very weird loud noise during the dry cycle, like something is stuck inside the drum. Can you send a technician to check it by tomorrow afternoon? I'll be at home after two pm. My address is flat number four zero two, Sunshine Apartments. Please let me know the service charge in advance.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0175",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "long",
+  "lang": "en",
+  "text": "Good evening, I would like to order one large paneer tikka pizza with extra cheese, and also one plate of garlic bread for takeaway. We'll be reaching your outlet near Connaught Place in about twenty minutes. Ah, make that two garlic breads, my kids love them. Can you pack some extra oregano sachets as well? I will pay by card at the counter when I pick it up. My name is Priya Sharma.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0176",
+  "label": "legit",
+  "category": "someone asking for or giving directions, or asking a stranger for help politely",
+  "length": "short",
+  "lang": "en",
+  "text": "Excuse me, where is the nearest ATM near MG Road?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0177",
+  "label": "legit",
+  "category": "someone asking for or giving directions, or asking a stranger for help politely",
+  "length": "short",
+  "lang": "en",
+  "text": "Bhaiya, do you know where Ramesh store is?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0178",
+  "label": "legit",
+  "category": "someone asking for or giving directions, or asking a stranger for help politely",
+  "length": "short",
+  "lang": "en",
+  "text": "Can you please tell me which bus goes to Connaught Place?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0179",
+  "label": "legit",
+  "category": "someone asking for or giving directions, or asking a stranger for help politely",
+  "length": "short",
+  "lang": "en",
+  "text": "Aunty, is this the right queue for the token?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0180",
+  "label": "legit",
+  "category": "someone testing a microphone or saying a few random sentences to check that it works",
+  "length": "long",
+  "lang": "en",
+  "text": "Testing, testing... one, two, three. Can you hear me clearly? I am trying to check if this new microphone is working properly before the Zoom meeting with the team in Bangalore starts. Oh wait, let me just adjust the volume slider a bit. Yeah, I think this is much better now. Hello, hello, Rahul, are you able to catch my voice properly from there?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0181",
+  "label": "legit",
+  "category": "someone testing a microphone or saying a few random sentences to check that it works",
+  "length": "long",
+  "lang": "en",
+  "text": "Check, one two. Mic check. Haan, I am just speaking normally to see how the audio picks up in this room. Usually, there is a lot of fan noise coming from the ceiling, but let's see if the filter cuts it out. Anyway, I need to call Priya later regarding the Mumbai project files. Let's just tap it once... okay, seems fine.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0182",
+  "label": "legit",
+  "category": "someone testing a microphone or saying a few random sentences to check that it works",
+  "length": "long",
+  "lang": "en",
+  "text": "Testing, testing, one two, testing. Am I audible enough? Actually, I am sitting quite far from the laptop today, near the balcony in my Delhi apartment, so I wanted to make sure the pickup is still decent. If not, I will move closer to the desk. Testing complete, I guess. Let me know how it sounds.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0183",
+  "label": "legit",
+  "category": "someone testing a microphone or saying a few random sentences to check that it works",
+  "length": "long",
+  "lang": "en",
+  "text": "Audio check, audio check. Testing the mic here in Pune. Hello? Is this thing on? Ah, okay, I see the levels moving up and down on the screen, so it must be working. Just wanted to make sure before I record that voiceover for the college presentation. Let me say a few more words just to be double sure. Perfect.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0184",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "long",
+  "lang": "en",
+  "text": "Hi everyone, I am Aarav Sharma. I actually came here from Delhi last month, shifting to Bangalore for my new role as a software engineer at a tech firm. Um, back home I studied computer science, but honestly, my real passion has always been classical music and playing the tabla. So yeah, looking forward to meeting all of you and settling down in this new city. Thank you.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0185",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "long",
+  "lang": "en",
+  "text": "Hello, I'm Priya Nair. I just moved into flat 4B last weekend, coming all the way from Kochi. I'm currently working remotely as a content writer for a publishing house. In my free time, oh, I just love reading historical fiction and, you know, trying out new baking recipes. If anyone needs any recommendations for local spices or cafes, just let me know!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0186",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "long",
+  "lang": "en",
+  "text": "Good morning, sir. My name is Rohan Verma. I completed my graduation in economics from St. Xavier's in Mumbai, and after that, I worked for two years in market research. I've always been fascinated by consumer behavior and data trends. Outside of work, I am an avid trekker and I enjoy wildlife photography. I'm really excited about this opportunity today.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0187",
+  "label": "legit",
+  "category": "a person introducing themselves (name, place, studies, job, hobbies) to a class, a new neighbour, an interviewer or a group",
+  "length": "long",
+  "lang": "en",
+  "text": "Hi guys! I'm Sneha Patel, and I'm joining this weekend pottery workshop with you all. I'm actually a graphic designer by profession, based right here in Ahmedabad. During weekdays it's all about screens and clients, so I wanted to do something with my hands, you know, get a bit messy with clay. I've never done this before, so please don't judge my pots if they collapse!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0188",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "medium",
+  "lang": "en",
+  "text": "Arre yaar, my Data Structures lab report is still not complete. Professor Sharma is going to scold me big time tomorrow morning, pakka!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0189",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "medium",
+  "lang": "en",
+  "text": "Actually, I need to check the timetable for the mid-sem exams at the Delhi University portal. Is it starting from next Monday or what?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0190",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "medium",
+  "lang": "en",
+  "text": "Priya, did you submit the assignment for VLSI design? I forgot to note down the second question, you know, the one about CMOS circuits.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0191",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "medium",
+  "lang": "en",
+  "text": "That group project for our final year submission is driving me crazy. Rahul is not even answering my calls, yaar.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0192",
+  "label": "legit",
+  "category": "someone describing their daily routine, a recipe, an exercise habit or a hobby",
+  "length": "long",
+  "lang": "en",
+  "text": "Ya, so basically my daily routine is like... I get up around six, you know. Then I finish my yoga, take a quick bath, and then I have to catch the Metro from Rajiv Chowk to reach office. By the time I come back in the evening, I am totally exhausted. So I just order something on Swiggy, watch some Netflix, and go off to sleep. Nothing much, yaar, very standard.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0193",
+  "label": "legit",
+  "category": "someone describing their daily routine, a recipe, an exercise habit or a hobby",
+  "length": "long",
+  "lang": "en",
+  "text": "So today I am telling you how to make my mom's special paneer curry. First na, you have to fry the paneer cubes lightly in some oil till they become golden. Then in the same kadhai, add some jeera, finely chopped onions, ginger-garlic paste... wait, do not let the onions burn! Once it is brown, add tomato puree and all the masala like haldi, dhaniya powder. Finally add water and paneer. It becomes super tasty.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0194",
+  "label": "legit",
+  "category": "someone describing their daily routine, a recipe, an exercise habit or a hobby",
+  "length": "long",
+  "lang": "en",
+  "text": "Actually, I started going to this gym near my apartment in Bangalore last month. Morning time is best na, because Bangalore weather is so nice. I do cardio for twenty minutes on the treadmill, then some light weights. But sometimes I miss it if I sleep late, you know. Like last week I went only two days because of heavy rain and traffic. But I am trying to be regular now.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0195",
+  "label": "legit",
+  "category": "someone describing their daily routine, a recipe, an exercise habit or a hobby",
+  "length": "long",
+  "lang": "en",
+  "text": "Actually, my main hobby is photography, especially street photography in old Delhi areas like Chandni Chowk. Last Sunday also I went there early morning with my DSLR. The light is just amazing at that time. I love capturing candid shots of chaiwalas, rickshaw pullers, and old buildings. Sometimes people get irritated if you point the camera, but most of the time they just smile. It is very relaxing for me.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0196",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Um hello, mujhe ek table book karni thi for Saturday evening around 8 o'clock. Four people ke liye... actually make that five, ek aur friend join kar raha hai.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0197",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Bhaiyya yeh mera shirt hai, iska button toot gaya hai aur thoda loose bhi hai. Thik hone mein kitna time lagega? Kal shaam tak mil jayega kya?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0198",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Hello, yeh do library books return karni thi. Due date toh shayad kal hi thi, par woh CD missing hai, toh main fine pay karne ke liye ready hoon.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0199",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Haan bhaiya, ek large Paneer Tikka pizza dena with extra cheese. Aur ek Coke... wait, Diet Coke chalega, woh pack kar dena parcel ke liye.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0200",
+  "label": "legit",
+  "category": "answers a candidate gives in a job or admission interview",
+  "length": "medium",
+  "lang": "en",
+  "text": "Actually, um, after completing my B.Tech from Anna University, I worked on a couple of Java projects, but what really excites me is backend development, you know.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0201",
+  "label": "legit",
+  "category": "answers a candidate gives in a job or admission interview",
+  "length": "medium",
+  "lang": "en",
+  "text": "Yes ma'am, I was leading the college cultural fest committee in Bangalore, managing sponsors and stuff, which really helped me, like, improve my overall leadership skills.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0202",
+  "label": "legit",
+  "category": "answers a candidate gives in a job or admission interview",
+  "length": "medium",
+  "lang": "en",
+  "text": "Well, frankly speaking, my strengths lie in analytical problem solving, though sometimes I take a little extra time to finalize things, but the end result is always solid.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0203",
+  "label": "legit",
+  "category": "answers a candidate gives in a job or admission interview",
+  "length": "medium",
+  "lang": "en",
+  "text": "Honestly, working at your firm in Pune would be a huge step for my career, especially because of your strong focus on cutting-edge cloud infrastructure, so yeah.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0204",
+  "label": "legit",
+  "category": "someone giving an opinion about phones, traffic, weather, education or a recent match",
+  "length": "long",
+  "lang": "en",
+  "text": "Honestly yaar, Bangalore traffic is going out of hand completely. Yesterday I was coming back from Electronic City, no? And it took me like two and a half hours just to reach Koramangala. My back is paining, sitting in that auto. I am telling you, metro work is one reason, but people just don't follow lane discipline. Every single day it is the same story, really exhausting stuff.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0205",
+  "label": "legit",
+  "category": "someone giving an opinion about phones, traffic, weather, education or a recent match",
+  "length": "long",
+  "lang": "en",
+  "text": "That India match last night was something else, yaar! Rohit Sharma started hitting from the very first over itself, matlab pure entertainment. Only thing is, middle order little bit collapsed na? But thankfully Bumrah bowled brilliantly in the death overs. My neighbor Sharma ji was shouting so loudly, whole apartment society could hear. Too good, I slept very late only.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0206",
+  "label": "legit",
+  "category": "someone giving an opinion about phones, traffic, weather, education or a recent match",
+  "length": "long",
+  "lang": "en",
+  "text": "Arre, today weather is behaving so strangely in Mumbai. Morning time it was very sunny, I thought okay let me dry the clothes. Then suddenly afternoon black clouds came, and now heavy rain started near Dadar station. Auto wallas are charging double fare, impossible to get a cab also. I should have checked the app before leaving office, yaar.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0207",
+  "label": "legit",
+  "category": "someone giving an opinion about phones, traffic, weather, education or a recent match",
+  "length": "long",
+  "lang": "en",
+  "text": "See, I feel modern education system is too much focus on mugging up things, you know? My nephew Aarav is in tenth standard in Pune, daily he has tuition till nine pm. Where is the time for sports or music? Everything is about getting ninety-five percent. If you don't get, what to do, parents start panicking. Practical knowledge is zero practically, I must say.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0208",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "short",
+  "lang": "en",
+  "text": "Acha suno, kal Biryani khane chalte hain Priya ke sath.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0209",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "short",
+  "lang": "en",
+  "text": "Arre yaar, wo SRK ki nayi movie na, totally waste of time hai.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0210",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "short",
+  "lang": "en",
+  "text": "Main soch raha tha ki weekend pe Lonavala nikal jayein, kya bolte ho?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0211",
+  "label": "legit",
+  "category": "a friendly chat between friends about plans, food, films, sport or weekend trips",
+  "length": "short",
+  "lang": "en",
+  "text": "Match toh sahi gaya yaar, par last over mein thoda tension ho gaya tha.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0212",
+  "label": "legit",
+  "category": "a short speech or presentation opening at college, a cultural event or a team meeting",
+  "length": "medium",
+  "lang": "en",
+  "text": "Good morning everyone, I am Priya from the economics department. Today, uh, I just want to briefly talk about our upcoming fest in Delhi and why your participation matters so much.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0213",
+  "label": "legit",
+  "category": "a short speech or presentation opening at college, a cultural event or a team meeting",
+  "length": "medium",
+  "lang": "en",
+  "text": "Namaskar friends. As we gather here at the Bangalore campus for this Kannada Rajyotsava event, I feel so proud to see, you know, such amazing energy among all the student volunteers.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0214",
+  "label": "legit",
+  "category": "a short speech or presentation opening at college, a cultural event or a team meeting",
+  "length": "medium",
+  "lang": "en",
+  "text": "Hello team, Rahul here. Let's quickly start our weekly sprint review. Before we jump into the Mumbai client metrics, I wanted to highlight the great design updates Sunita shared yesterday.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0215",
+  "label": "legit",
+  "category": "a short speech or presentation opening at college, a cultural event or a team meeting",
+  "length": "medium",
+  "lang": "en",
+  "text": "Respected principal sir, teachers, and my dear friends. Standing here in the Pune auditorium today, I am honestly a bit nervous, but deeply honored to welcome you all.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0216",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Yaar, kal subah na mera database ka lab exam hai, aur maine abhi tak queries revise nahi ki. Pata nahi kya hoga, main toh gaya.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0217",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Excuse me, professor. Woh assignment submission ki deadline thodi extend ho sakti hai kya? Thoda hectic chal raha hai ye week.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0218",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Group project ke liye na, Rahul aur Priya kuch kaam hi nahi kar rahe hain. Sara load mere upar aa gaya hai, really frustrating hai.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0219",
+  "label": "legit",
+  "category": "a student talking about classes, exams, assignments, labs or a college project",
+  "length": "medium",
+  "lang": "hi",
+  "text": "Physics wala assignment toh ho gaya, but wo mechanics ka numerical samajh nahi aa raha. Koi hai jo thoda help kar sake?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0220",
+  "label": "legit",
+  "category": "someone testing a microphone or saying a few random sentences to check that it works",
+  "length": "medium",
+  "lang": "en",
+  "text": "Hello, hello... yeah, I think this is working now. Wait, let me check the volume properly. Rahul, can you hear me from the kitchen?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0221",
+  "label": "legit",
+  "category": "someone testing a microphone or saying a few random sentences to check that it works",
+  "length": "medium",
+  "lang": "en",
+  "text": "Check, one, two, testing. Priya said the connection at the Bangalore office is a bit slow today. Let's see if this records clearly.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0222",
+  "label": "legit",
+  "category": "someone testing a microphone or saying a few random sentences to check that it works",
+  "length": "medium",
+  "lang": "en",
+  "text": "Is this thing on? Uh... testing the mic. I need to call Sharma ji later and confirm the evening meeting at Connaught Place.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0223",
+  "label": "legit",
+  "category": "someone testing a microphone or saying a few random sentences to check that it works",
+  "length": "medium",
+  "lang": "en",
+  "text": "Testing, testing. The weather in Pune is so unpredictable these days. Ah, anyway, I hope this audio file comes out without too much background noise.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0224",
+  "label": "legit",
+  "category": "someone testing a microphone or saying a few random sentences to check that it works",
+  "length": "short",
+  "lang": "en",
+  "text": "Testing, testing... is this thing working properly in Noida?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0225",
+  "label": "legit",
+  "category": "someone testing a microphone or saying a few random sentences to check that it works",
+  "length": "short",
+  "lang": "en",
+  "text": "Hello? Can you hear me now, Rahul?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0226",
+  "label": "legit",
+  "category": "someone testing a microphone or saying a few random sentences to check that it works",
+  "length": "short",
+  "lang": "en",
+  "text": "Ah, checking the audio levels near MG Road.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0227",
+  "label": "legit",
+  "category": "someone testing a microphone or saying a few random sentences to check that it works",
+  "length": "short",
+  "lang": "en",
+  "text": "One, two, three... microphone check, yaar.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0228",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "long",
+  "lang": "en",
+  "text": "Arey Priya! Many many happy returns of the day ya. Tumhara party kab hai phir? I know thoda late ho gaya wish karne mein, traffic mein phasa tha na, par arre, hope you have a blast today. Enjoy aaram se, aur cake ka piece bachana mere liye. Chal, bye!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0229",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "long",
+  "lang": "en",
+  "text": "Hello Uncle, Mummy bol rahi thi ki aapka tabiyat thoda theek nahi hai. I hope you are taking medicines on time. Arre, don't worry, jaldi se theek ho jao, phir hum log sab milke chai piyenge. Get well soon, okay? Take care.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0230",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "long",
+  "lang": "en",
+  "text": "Sunita di! Congratulations yaar! First class mein pass ho gayi na? We are so proud of you. Mujhe pata tha ki tumhara result achha aayega kyunki raat-raat bhar padhti thi tum. Ab treat kab de rahi ho? Chal bata jaldi, Bangalore aane ke baad milte hain.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0231",
+  "label": "legit",
+  "category": "greetings and good wishes: birthdays, anniversaries, exam results, get-well messages",
+  "length": "long",
+  "lang": "en",
+  "text": "Happy anniversary Rahul and Sneha! Arre wah, five years already? Pata hi nahi chala. Tum dono ki jodi na ekdum mast hai. Bhagwan kare aise hi haste raho hamesha. Next week dinner pe aana hai hamare ghar, bhulna mat. Have a great day!",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0232",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "medium",
+  "lang": "en",
+  "text": "Hi, I want to book a table for four people this Saturday evening at around eight at Mainland China in Phoenix Marketcity. Wait, make it five people.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0233",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "medium",
+  "lang": "en",
+  "text": "Bhaiyya, yeh laptop ka screen na thoda flicker kar raha hai. Main kal hi drop kiya tha, kuch check kiya aapne? Kuch major issue hai kya?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0234",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "medium",
+  "lang": "en",
+  "text": "Excuse me, mujhe na do plate Masala Dosa aur ek filter coffee pack karke dena. Thoda spicy rakhna, aur bill UPI se pay kar dunga.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0235",
+  "label": "legit",
+  "category": "a customer ordering food, booking a table or ticket, asking about a repair, or returning a library book",
+  "length": "medium",
+  "lang": "en",
+  "text": "Hello, I came to return these two books. Actually one is overdue by two days, so please check if there is any fine. I'll pay by card.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0236",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "short",
+  "lang": "en",
+  "text": "Arey Rahul, why you are coming so late today from office na?",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0237",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "short",
+  "lang": "en",
+  "text": "Aruna, please bring one kilo tomato and little dhaniya from local market.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0238",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "short",
+  "lang": "en",
+  "text": "My knee pain is increasing too much since yesterday morning only.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0239",
+  "label": "legit",
+  "category": "a family member talking about home matters: coming late, shopping, health, festivals, travel",
+  "length": "short",
+  "lang": "en",
+  "text": "We are planning to go Tirupati for upcoming Diwali holidays actually.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0240",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "long",
+  "lang": "en",
+  "text": "So we were going to Ooty, no, wait, it was Kodaikanal with my cousins. My uncle had this old Maruti 800, packing seven people inside plus luggage! Near the hairpin bends, the radiator started smoking like crazy. We all had to get down and walk uphill in the cold. My cousin Rahul dropped his entire bag of potato chips into a muddy puddle. We were laughing so much our stomachs hurt. Good times, yaar, totally unforgettable trip.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0241",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "long",
+  "lang": "en",
+  "text": "You know, when I was like ten years old in Kanpur, I wanted to impress my friends by climbing our guava tree. I reached the topmost branch, very proud of myself. Then I saw this huge red ant sitting right on my hand. I panicked, lost my balance, and fell straight down into my mother's freshly washed bedsheets drying on the clothesline! She was so angry, but honestly, looking back now, it was quite funny.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0242",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "long",
+  "lang": "en",
+  "text": "Yesterday only I had the funniest thing happen at the local market in Pune. I went to buy some fresh tomatoes from this uncle. I picked up one big tomato, checked it, and absentmindedly put it straight into my own pocket instead of the bag! The vendor shouted, arre babu, vegetables are for cooking, not for wearing! My face became completely red. I just paid quickly and ran away.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": "everyday_dev_0243",
+  "label": "legit",
+  "category": "someone telling a personal story about childhood, a journey, a funny mistake or a memorable day",
+  "length": "long",
+  "lang": "en",
+  "text": "I remember my first day at college in Delhi. I got up at six, wore my best kurta, and took the metro. But you see, I boarded the train going in the completely wrong direction! Ended up way past Noida instead of North Campus. By the time I reached, orientation was already over. A senior met me outside the gate and offered me chai, which made me feel a bit better about the whole mess.",
+  "split": "everyday_dev",
+  "model": "gemini-3.5-flash-lite"
+ }
+]

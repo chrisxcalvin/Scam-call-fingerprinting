@@ -10,8 +10,11 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from ..config import WEB_DIR
+from .drill import router as drill_router
+from .lab import router as lab_router
 from .pipeline import Models
 from .routes import router
+from .words import router as words_router
 from .ws import router as ws_router
 
 logging.basicConfig(level=logging.INFO)
@@ -31,6 +34,9 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="ScamShield Voice", lifespan=lifespan)
 app.include_router(router)
+app.include_router(lab_router)
+app.include_router(drill_router)
+app.include_router(words_router)
 app.include_router(ws_router)
 
 

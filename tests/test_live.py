@@ -9,10 +9,34 @@ from scamshield.api.session import LevelTracker
 from scamshield.config import ARTIFACTS_DIR, DATA_DIR
 
 BOUNDS = [30.0, 60.0, 85.0]
+IMMEDIATE = dict(confirm_ticks=1, alert_score=60.0, instant_score=101.0, min_words=0)    # alert at the first tick >= 60
+CONFIRM = dict(confirm_ticks=3, alert_score=60.0, instant_score=90.0, min_words=10)
+
+
+def test_one_strong_tick_is_not_enough_to_alert():
+    tr = LevelTracker(BOUNDS, **CONFIRM)
+    assert tr.update(70, 2, False, words=20) == ("suspicious", False)    # strong but unconfirmed
+    assert tr.update(72, 4, False, words=30) == ("suspicious", False)
+    assert tr.update(71, 6, False, words=40) == ("high", True)           # third tick in a row confirms
+
+
+def test_evidence_that_fades_resets_the_count():
+    tr = LevelTracker(BOUNDS, **CONFIRM)
+    for t, score in [(2, 70), (4, 70), (6, 40), (8, 70), (10, 70)]:      # a genuine call that opened like a scam
+        assert tr.update(score, t, False, words=30) == ("suspicious", False)
+
+
+def test_word_minimum_instant_score_fingerprint_and_final_tick():
+    tr = LevelTracker(BOUNDS, **CONFIRM)
+    assert tr.update(95, 2, False, words=5) == ("suspicious", False)     # too few words, even though very strong
+    assert tr.update(95, 4, False, words=12) == ("scam", True)           # enough words + instant score
+    assert LevelTracker(BOUNDS, **CONFIRM).update(0, 2, True, words=0) == ("scam", True)      # fingerprint hit
+    assert LevelTracker(BOUNDS, **CONFIRM).update(70, 8, False, words=5, final=True) == ("high", True)   # whole call seen
+    assert LevelTracker(BOUNDS, **CONFIRM).update(50, 8, False, words=50, final=True) == ("suspicious", False)
 
 
 def test_levels_only_go_up_and_alert_once():
-    tr = LevelTracker(BOUNDS)
+    tr = LevelTracker(BOUNDS, **IMMEDIATE)
     assert tr.update(40, 2, False) == ("suspicious", False)          # no alert below high
     assert tr.update(70, 4, False) == ("high", True)
     assert tr.update(20, 6, False) == ("high", False)                # drop ignored...
@@ -22,11 +46,11 @@ def test_levels_only_go_up_and_alert_once():
 
 
 def test_alert_debounce_and_fp_override():
-    tr = LevelTracker(BOUNDS)
+    tr = LevelTracker(BOUNDS, **IMMEDIATE)
     assert tr.update(70, 2, False) == ("high", True)
     assert tr.update(90, 4, False) == ("scam", False)                # within 5 s of last alert
     assert tr.update(90, 7, False) == ("scam", True)                 # delivered once debounce passed
-    assert LevelTracker(BOUNDS).update(0, 2, True) == ("scam", True)  # fingerprint hit -> scam
+    assert LevelTracker(BOUNDS, **IMMEDIATE).update(0, 2, True) == ("scam", True)  # fingerprint hit -> scam
 
 
 needs_data = pytest.mark.skipif(not (ARTIFACTS_DIR / "fingerprint_index.pkl").exists()

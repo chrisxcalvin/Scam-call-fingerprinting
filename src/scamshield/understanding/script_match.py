@@ -21,7 +21,12 @@ def get_embedder():
     """Multilingual sentence embedder (paraphrase-multilingual-MiniLM-L12-v2, 384-d)."""
     from sentence_transformers import SentenceTransformer
 
-    return SentenceTransformer(get_settings().embed_model, device="cpu")
+    name = get_settings().embed_model
+    try:  # cached copy first: no network at startup
+        return SentenceTransformer(name, device="cpu", local_files_only=True)
+    except Exception:
+        log.info("embedding model not cached yet: downloading")
+        return SentenceTransformer(name, device="cpu")
 
 
 def embed(texts: list[str]) -> np.ndarray:

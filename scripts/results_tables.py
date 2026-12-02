@@ -43,6 +43,13 @@ def main() -> None:
         print(f"**Live (simulated real-time)**: scam alerted {lv['scam_alerted']} (n={lv['n_scam']}); legit alerted "
               f"{lv['legit_alert_rate']} (n={lv['n_legit']}); fingerprint alerts at p50 {fp['first_alert_t_s_p50']} s into the call; "
               f"words-only latency p50 {w['latency_s_p50']} s, p95 {w['latency_s_p95']} s, within 5 s {w['share_within_5s']}.\n")
+        old = s.get("live_before_alert_confirmation")
+        if old:
+            print(f"Before alerts needed confirmation: scam alerted {old['scam_alerted']}, legit alerted {old['legit_alert_rate']}, "
+                  f"words-only latency p50 {old['words_only']['latency_s_p50']} s, p95 {old['words_only']['latency_s_p95']} s, "
+                  f"within 5 s {old['words_only']['share_within_5s']}.\n")
+        if lv.get("note"):
+            print(f"_{lv['note']} Live mode measured {lv.get('measured_at', '')}._\n")
     t = {r["stage"]: r for r in s["timings"]}
     print(f"**Latency (upload, per clip)**: total p50 {t['total']['p50_ms']} ms / p95 {t['total']['p95_ms']} ms; "
           f"STT p50 {t['stt']['p50_ms']} ms; fingerprint match p50 {t['fingerprint_match']['p50_ms']} ms.")

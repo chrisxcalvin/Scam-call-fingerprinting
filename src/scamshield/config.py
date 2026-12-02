@@ -57,6 +57,19 @@ LIVE_BUFFER_S = 12.0
 LIVE_FRAME_MS = 100
 LIVE_EVAL_EVERY_S = 2.0
 ALERT_DEBOUNCE_S = 5.0
+# Live alert confirmation (see api/session.LevelTracker). Selected on dev2 ONLY by scripts/tune_alerts.py (rule fixed
+# before looking: lowest legit-alert rate while losing <= 3 points of alerted scams and <= 4 s of median alert time).
+# The previous behaviour was confirm_ticks=1, alert_score=60, instant_score=101 (alert at the first tick >= 60).
+ALERT_CONFIRM_TICKS = 3          # consecutive ticks (2 s each) with score >= ALERT_SCORE needed to alert
+ALERT_SCORE = 70.0
+ALERT_INSTANT_SCORE = 85.0       # a score this high alerts at once
+ALERT_MIN_WORDS = 0              # no word-based alert before this many words were transcribed
+
+# --- ordinary-talk check (scripts/train_talk_gate.py, api/pipeline._fuse_layers) ----------------------------------
+# The wording model has only seen phone calls. When a second classifier is confident that the words are everyday
+# conversation, and there is no red-flag phrase and no known recording, the wording score is ignored.
+TALK_GATE_PATH = ARTIFACTS_DIR / "talk_gate.pkl"
+TALK_GATE_MARGIN = 0.25          # threshold = highest value of any development scam call + this margin (never < 0)
 
 APP_VERSION = "0.1.0"
 

@@ -1,0 +1,548 @@
+[
+ {
+  "id": "everyday_introduction_00",
+  "label": "legit",
+  "category": "introduction",
+  "lang": "en",
+  "text": "Hello, I'm Meera."
+ },
+ {
+  "id": "everyday_introduction_01",
+  "label": "legit",
+  "category": "introduction",
+  "lang": "en",
+  "text": "Hi, my name is Arjun and I'm from Mysore."
+ },
+ {
+  "id": "everyday_introduction_02",
+  "label": "legit",
+  "category": "introduction",
+  "lang": "en",
+  "text": "Good evening everyone, my name is Farah Sheikh and I will be presenting first today."
+ },
+ {
+  "id": "everyday_introduction_03",
+  "label": "legit",
+  "category": "introduction",
+  "lang": "en",
+  "text": "Hello sir, I am Joseph Mathew from the second year batch, I wanted to ask about the lab timings."
+ },
+ {
+  "id": "everyday_introduction_04",
+  "label": "legit",
+  "category": "introduction",
+  "lang": "en",
+  "text": "Namaste, my name is Kavya. I work as a school teacher and I have two children."
+ },
+ {
+  "id": "everyday_introduction_05",
+  "label": "legit",
+  "category": "introduction",
+  "lang": "en",
+  "text": "Hey, I'm the new tenant on the third floor, just thought I would come and say hello to the neighbours."
+ },
+ {
+  "id": "everyday_introduction_06",
+  "label": "legit",
+  "category": "introduction",
+  "lang": "en",
+  "text": "My name is Imran Qureshi, I am twenty three years old and I enjoy playing badminton on weekends with my cousins."
+ },
+ {
+  "id": "everyday_introduction_07",
+  "label": "legit",
+  "category": "introduction",
+  "lang": "en",
+  "text": "Hello, this is Sneha speaking. I joined the dance class last month and I am really enjoying it so far."
+ },
+ {
+  "id": "everyday_introduction_08",
+  "label": "legit",
+  "category": "introduction",
+  "lang": "en",
+  "text": "Good morning ma'am, I am Daniel and I am here to submit my assignment. Sorry it is a day late, my laptop stopped working and I had to borrow one from my roommate."
+ },
+ {
+  "id": "everyday_introduction_09",
+  "label": "legit",
+  "category": "introduction",
+  "lang": "en",
+  "text": "Hi all, I'm Pooja. A little about me: I grew up in Nagpur, studied computer science, and moved to Bangalore last year. I like cooking, long walks and old Hindi songs."
+ },
+ {
+  "id": "everyday_introduction_10",
+  "label": "legit",
+  "category": "introduction",
+  "lang": "en",
+  "text": "I am Sameer, nice to meet you."
+ },
+ {
+  "id": "everyday_introduction_11",
+  "label": "legit",
+  "category": "introduction",
+  "lang": "en",
+  "text": "Hello, my name is Divya and I would like to book a table for four people on Saturday night."
+ },
+ {
+  "id": "everyday_introduction_12",
+  "label": "legit",
+  "category": "introduction",
+  "lang": "en",
+  "text": "This is Harish from the cricket team, practice has moved to the ground behind the library."
+ },
+ {
+  "id": "everyday_introduction_13",
+  "label": "legit",
+  "category": "introduction",
+  "lang": "en",
+  "text": "My name is Nisha and this is my younger brother, he is visiting me for the holidays."
+ },
+ {
+  "id": "everyday_introduction_14",
+  "label": "legit",
+  "category": "introduction",
+  "lang": "en",
+  "text": "Respected panel, my name is Varun Pillai and our project today is about recognising speech in noisy rooms."
+ },
+ {
+  "id": "everyday_mic_test_and_short_00",
+  "label": "legit",
+  "category": "mic_test_and_short",
+  "lang": "en",
+  "text": "Hello hello, is this thing working?"
+ },
+ {
+  "id": "everyday_mic_test_and_short_01",
+  "label": "legit",
+  "category": "mic_test_and_short",
+  "lang": "en",
+  "text": "Check, check, one two."
+ },
+ {
+  "id": "everyday_mic_test_and_short_02",
+  "label": "legit",
+  "category": "mic_test_and_short",
+  "lang": "en",
+  "text": "Can you hear me properly now?"
+ },
+ {
+  "id": "everyday_mic_test_and_short_03",
+  "label": "legit",
+  "category": "mic_test_and_short",
+  "lang": "en",
+  "text": "I am speaking into the microphone."
+ },
+ {
+  "id": "everyday_mic_test_and_short_04",
+  "label": "legit",
+  "category": "mic_test_and_short",
+  "lang": "en",
+  "text": "Okay, let's start."
+ },
+ {
+  "id": "everyday_mic_test_and_short_05",
+  "label": "legit",
+  "category": "mic_test_and_short",
+  "lang": "en",
+  "text": "Yes, no, maybe, I don't know."
+ },
+ {
+  "id": "everyday_mic_test_and_short_06",
+  "label": "legit",
+  "category": "mic_test_and_short",
+  "lang": "en",
+  "text": "This is just a random sentence."
+ },
+ {
+  "id": "everyday_mic_test_and_short_07",
+  "label": "legit",
+  "category": "mic_test_and_short",
+  "lang": "en",
+  "text": "I love mangoes more than anything in the world."
+ },
+ {
+  "id": "everyday_mic_test_and_short_08",
+  "label": "legit",
+  "category": "mic_test_and_short",
+  "lang": "en",
+  "text": "My sister is my best friend."
+ },
+ {
+  "id": "everyday_mic_test_and_short_09",
+  "label": "legit",
+  "category": "mic_test_and_short",
+  "lang": "en",
+  "text": "Please tell me what time it is."
+ },
+ {
+  "id": "everyday_mic_test_and_short_10",
+  "label": "legit",
+  "category": "mic_test_and_short",
+  "lang": "en",
+  "text": "Thank you very much, see you soon."
+ },
+ {
+  "id": "everyday_mic_test_and_short_11",
+  "label": "legit",
+  "category": "mic_test_and_short",
+  "lang": "en",
+  "text": "Where did I keep my keys?"
+ },
+ {
+  "id": "everyday_mic_test_and_short_12",
+  "label": "legit",
+  "category": "mic_test_and_short",
+  "lang": "en",
+  "text": "The weather in Bangalore is lovely in December."
+ },
+ {
+  "id": "everyday_mic_test_and_short_13",
+  "label": "legit",
+  "category": "mic_test_and_short",
+  "lang": "en",
+  "text": "I really want a cup of coffee right now."
+ },
+ {
+  "id": "everyday_mic_test_and_short_14",
+  "label": "legit",
+  "category": "mic_test_and_short",
+  "lang": "en",
+  "text": "You are the most important person in my life."
+ },
+ {
+  "id": "everyday_casual_chat_00",
+  "label": "legit",
+  "category": "casual_chat",
+  "lang": "en",
+  "text": "Dude, did you finish the record book? I haven't even started and it is due on Monday."
+ },
+ {
+  "id": "everyday_casual_chat_01",
+  "label": "legit",
+  "category": "casual_chat",
+  "lang": "en",
+  "text": "Hey, where are you? We are all waiting near the canteen, come fast or the food will get over."
+ },
+ {
+  "id": "everyday_casual_chat_02",
+  "label": "legit",
+  "category": "casual_chat",
+  "lang": "en",
+  "text": "Mummy, the bus broke down near the flyover, so I will reach about an hour late, don't wait to eat."
+ },
+ {
+  "id": "everyday_casual_chat_03",
+  "label": "legit",
+  "category": "casual_chat",
+  "lang": "en",
+  "text": "I was calling to ask whether you still have my charger, I think I left it in your bag yesterday evening."
+ },
+ {
+  "id": "everyday_casual_chat_04",
+  "label": "legit",
+  "category": "casual_chat",
+  "lang": "en",
+  "text": "Happy anniversary to both of you! We are sending some sweets, tell uncle not to finish them all alone."
+ },
+ {
+  "id": "everyday_casual_chat_05",
+  "label": "legit",
+  "category": "casual_chat",
+  "lang": "en",
+  "text": "Listen, the plan has changed, we are going to the new cafe instead, it is cheaper and much closer to the metro."
+ },
+ {
+  "id": "everyday_casual_chat_06",
+  "label": "legit",
+  "category": "casual_chat",
+  "lang": "en",
+  "text": "Sorry I missed your call, I was in the shower. What happened, is everything alright at home?"
+ },
+ {
+  "id": "everyday_casual_chat_07",
+  "label": "legit",
+  "category": "casual_chat",
+  "lang": "en",
+  "text": "Papa, I got selected for the college volleyball team, the coach announced it this afternoon."
+ },
+ {
+  "id": "everyday_casual_chat_08",
+  "label": "legit",
+  "category": "casual_chat",
+  "lang": "en",
+  "text": "Bro the movie was so boring, I slept through the whole second half and woke up only for the climax."
+ },
+ {
+  "id": "everyday_casual_chat_09",
+  "label": "legit",
+  "category": "casual_chat",
+  "lang": "en",
+  "text": "Can you send me the photos from the trip when you get time, my parents want to see them."
+ },
+ {
+  "id": "everyday_casual_chat_10",
+  "label": "legit",
+  "category": "casual_chat",
+  "lang": "en",
+  "text": "Grandma, I will visit you on Sunday, tell me if you need anything from the market and I will bring it."
+ },
+ {
+  "id": "everyday_casual_chat_11",
+  "label": "legit",
+  "category": "casual_chat",
+  "lang": "en",
+  "text": "I think we should split the bill equally, I will pay now and you can give me your share later."
+ },
+ {
+  "id": "everyday_study_and_work_00",
+  "label": "legit",
+  "category": "study_and_work",
+  "lang": "en",
+  "text": "In today's lecture we covered linear prediction and how the vocal tract can be modelled as an all pole filter."
+ },
+ {
+  "id": "everyday_study_and_work_01",
+  "label": "legit",
+  "category": "study_and_work",
+  "lang": "en",
+  "text": "The mel scale spaces filters closely at low frequencies and widely at high frequencies, which is similar to how we hear."
+ },
+ {
+  "id": "everyday_study_and_work_02",
+  "label": "legit",
+  "category": "study_and_work",
+  "lang": "en",
+  "text": "Our model takes the audio, splits it into short frames, applies a window and then computes the spectrum of each frame."
+ },
+ {
+  "id": "everyday_study_and_work_03",
+  "label": "legit",
+  "category": "study_and_work",
+  "lang": "en",
+  "text": "I will share the meeting notes by evening. Please add your points to the document before our next discussion on Thursday."
+ },
+ {
+  "id": "everyday_study_and_work_04",
+  "label": "legit",
+  "category": "study_and_work",
+  "lang": "en",
+  "text": "The server was slow in the morning because too many people were uploading files at the same time, it is fine now."
+ },
+ {
+  "id": "everyday_study_and_work_05",
+  "label": "legit",
+  "category": "study_and_work",
+  "lang": "en",
+  "text": "For the internal exam you need to study units two and three, especially hidden Markov models and the Viterbi algorithm."
+ },
+ {
+  "id": "everyday_study_and_work_06",
+  "label": "legit",
+  "category": "study_and_work",
+  "lang": "en",
+  "text": "We trained the classifier on a few hundred examples and tested it on a separate set that it had never seen before."
+ },
+ {
+  "id": "everyday_study_and_work_07",
+  "label": "legit",
+  "category": "study_and_work",
+  "lang": "en",
+  "text": "Let us divide the report, I will write the introduction, you handle the results, and she can make the slides."
+ },
+ {
+  "id": "everyday_study_and_work_08",
+  "label": "legit",
+  "category": "study_and_work",
+  "lang": "en",
+  "text": "The deadline has been extended by two days, so we have some more time to fix the graphs and check the references."
+ },
+ {
+  "id": "everyday_study_and_work_09",
+  "label": "legit",
+  "category": "study_and_work",
+  "lang": "en",
+  "text": "Professor, I had a doubt about question four, the sampling rate given there seems too low to capture the third formant."
+ },
+ {
+  "id": "everyday_story_and_opinion_00",
+  "label": "legit",
+  "category": "story_and_opinion",
+  "lang": "en",
+  "text": "When I was small we used to go to my grandfather's village every summer. There was a big well, many coconut trees, and a dog that followed us everywhere. I still miss the smell of rain on the red soil there."
+ },
+ {
+  "id": "everyday_story_and_opinion_01",
+  "label": "legit",
+  "category": "story_and_opinion",
+  "lang": "en",
+  "text": "I think exams should test understanding instead of memory. Last semester I learned everything by heart, scored well, and forgot most of it within two weeks, which honestly felt like a waste of effort."
+ },
+ {
+  "id": "everyday_story_and_opinion_02",
+  "label": "legit",
+  "category": "story_and_opinion",
+  "lang": "en",
+  "text": "Yesterday I tried making biryani for the first time. The rice was slightly overcooked and I added too much salt, but my flatmates still finished the whole pot, so I am counting that as a success."
+ },
+ {
+  "id": "everyday_story_and_opinion_03",
+  "label": "legit",
+  "category": "story_and_opinion",
+  "lang": "en",
+  "text": "My favourite part of the day is early morning, before the traffic starts. I make tea, sit on the balcony, and read for half an hour while the birds are making noise on the neem tree."
+ },
+ {
+  "id": "everyday_story_and_opinion_04",
+  "label": "legit",
+  "category": "story_and_opinion",
+  "lang": "en",
+  "text": "The train journey was long but beautiful. We crossed rivers and tunnels, bought hot snacks at small stations, and an old couple in our coach told us stories about how they met forty years ago."
+ },
+ {
+  "id": "everyday_story_and_opinion_05",
+  "label": "legit",
+  "category": "story_and_opinion",
+  "lang": "en",
+  "text": "I have been trying to wake up early for a month now. Some days it works and I go jogging, other days I switch off the alarm and pretend that it never rang."
+ },
+ {
+  "id": "everyday_story_and_opinion_06",
+  "label": "legit",
+  "category": "story_and_opinion",
+  "lang": "en",
+  "text": "Honestly the new phone is not much better than the old one. The camera is a bit sharper, but the battery drains quickly and it heats up whenever I play games for long."
+ },
+ {
+  "id": "everyday_story_and_opinion_07",
+  "label": "legit",
+  "category": "story_and_opinion",
+  "lang": "en",
+  "text": "My uncle runs a small bakery near the bus stand. During festival season the whole family helps him pack cakes late into the night, and we all come home smelling of butter and vanilla."
+ },
+ {
+  "id": "everyday_everyday_services_00",
+  "label": "legit",
+  "category": "everyday_services",
+  "lang": "en",
+  "text": "Hello, I would like to order one large vegetable pizza and two soft drinks, the address is the blue gate opposite the park."
+ },
+ {
+  "id": "everyday_everyday_services_01",
+  "label": "legit",
+  "category": "everyday_services",
+  "lang": "en",
+  "text": "Excuse me, which platform does the Chennai express leave from, and is it running on time today?"
+ },
+ {
+  "id": "everyday_everyday_services_02",
+  "label": "legit",
+  "category": "everyday_services",
+  "lang": "en",
+  "text": "I am returning these two library books and I would like to renew the third one for another week if that is possible."
+ },
+ {
+  "id": "everyday_everyday_services_03",
+  "label": "legit",
+  "category": "everyday_services",
+  "lang": "en",
+  "text": "Doctor, I have had a cough for three days and a mild headache, mostly in the evenings after work."
+ },
+ {
+  "id": "everyday_everyday_services_04",
+  "label": "legit",
+  "category": "everyday_services",
+  "lang": "en",
+  "text": "Bhaiya, take the second left after the temple, then go straight until you see the pharmacy with the green board."
+ },
+ {
+  "id": "everyday_everyday_services_05",
+  "label": "legit",
+  "category": "everyday_services",
+  "lang": "en",
+  "text": "Could you please check whether my laptop repair is complete? I gave it on Tuesday for a keyboard problem."
+ },
+ {
+  "id": "everyday_everyday_services_06",
+  "label": "legit",
+  "category": "everyday_services",
+  "lang": "en",
+  "text": "I want to buy a birthday present for a ten year old who likes drawing, do you have any good colour sets?"
+ },
+ {
+  "id": "everyday_everyday_services_07",
+  "label": "legit",
+  "category": "everyday_services",
+  "lang": "en",
+  "text": "We have booked the auditorium for Friday afternoon, please arrange the microphones and the projector before two."
+ },
+ {
+  "id": "everyday_hinglish_00",
+  "label": "legit",
+  "category": "hinglish",
+  "lang": "hi",
+  "text": "Arey yaar, kal ka assignment ho gaya kya? Mujhe toh abhi tak topic bhi samajh nahi aaya."
+ },
+ {
+  "id": "everyday_hinglish_01",
+  "label": "legit",
+  "category": "hinglish",
+  "lang": "hi",
+  "text": "Mummy main thoda late aaunga, dosto ke saath library mein padhai kar raha hoon."
+ },
+ {
+  "id": "everyday_hinglish_02",
+  "label": "legit",
+  "category": "hinglish",
+  "lang": "hi",
+  "text": "Aaj mausam bahut accha hai, chalo shaam ko chai peene chalte hain."
+ },
+ {
+  "id": "everyday_hinglish_03",
+  "label": "legit",
+  "category": "hinglish",
+  "lang": "hi",
+  "text": "Mera naam Ritika hai aur main Jaipur se hoon, mujhe gaana gaana bahut pasand hai."
+ },
+ {
+  "id": "everyday_hinglish_04",
+  "label": "legit",
+  "category": "hinglish",
+  "lang": "hi",
+  "text": "Bhai woh movie dekhi kya tune? Ending bilkul samajh nahi aayi mujhe."
+ },
+ {
+  "id": "everyday_hinglish_05",
+  "label": "legit",
+  "category": "hinglish",
+  "lang": "hi",
+  "text": "Didi, ghar aate waqt doodh aur bread le aana, aur ho sake toh thode phal bhi."
+ },
+ {
+  "id": "everyday_hinglish_06",
+  "label": "legit",
+  "category": "hinglish",
+  "lang": "hi",
+  "text": "Sir, main kal class nahi aa paunga kyunki mere ghar pe function hai."
+ },
+ {
+  "id": "everyday_hinglish_07",
+  "label": "legit",
+  "category": "hinglish",
+  "lang": "hi",
+  "text": "Hello, aap kaise ho? Bahut din ho gaye baat kiye hue, sab theek hai na ghar pe?"
+ },
+ {
+  "id": "everyday_hinglish_08",
+  "label": "legit",
+  "category": "hinglish",
+  "lang": "hi",
+  "text": "Humara project speech processing par hai, ismein hum audio ko chhote hisson mein baant te hain."
+ },
+ {
+  "id": "everyday_hinglish_09",
+  "label": "legit",
+  "category": "hinglish",
+  "lang": "hi",
+  "text": "Kal raat bahut der tak match dekha, isliye aaj subah uthne mein mushkil hui."
+ }
+]

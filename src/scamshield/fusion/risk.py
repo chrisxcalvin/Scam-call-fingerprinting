@@ -70,6 +70,8 @@ def fuse(components: RiskComponents, fp_hit: bool, *, t_s: float = 0.0, details:
         score = max(score, cfg["fp_override"])
     d = details or {}
     reasons: list[tuple[float, str]] = []
+    if d.get("ordinary_talk"):
+        reasons.append((0.02, "Sounds like ordinary conversation rather than a scam call"))
     if fp_hit:
         reasons.append((9.0, f"Audio matches a known {str(d.get('fp_scam_type', 'scam')).replace('_', ' ')} scam recording"))
     if s["script"] > 0:

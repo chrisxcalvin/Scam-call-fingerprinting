@@ -35,7 +35,8 @@
 - **Server loop:** the receiver only appends audio; a worker runs `LiveSession.tick()` in a thread whenever 2 s of new audio has arrived, so slow Whisper never blocks incoming frames. On stop: tail transcription, full `analyze_audio` on the call (in memory, never written to disk), Evidence kept for the agent. While a call is live, `/api/agent/ask` answers from the live snapshot.
 - **Per tick:** fingerprint on the last 12 s (hit remembered); VAD on the last 12 s, transcribe only segments followed by >= 0.5 s silence (forced after 10 s; if VAD finds no speech, Whisper is only run when mean power > -35 dBFS, because Whisper invents text on silence); script + flags on the transcript so far; fusion; `LevelTracker`.
 - **LevelTracker:** levels only rise; a step down needs 10 s below the current level's lower bound; fingerprint hit -> scam; `alert` on a rise to high/scam, at most every 5 s (a suppressed rise is delivered once the debounce passes).
-- **Browser:** mic via `AudioContext({sampleRate: 16000})` + AudioWorklet (100 ms frames, echo cancellation); frames are **zeroed while the agent is speaking** (half-duplex: its warning is not transcribed as the caller). "As live call" streams a sample through the same WebSocket paced by the wall clock (an AudioContext created without a user gesture stays suspended, so its clock cannot pace the stream). Scrolling 20 s waveform/spectrogram, growing timeline, live transcript, alert banner + spoken warning.
+- **Alert confirmation:** without a fingerprint hit, a rise to high/scam needs the score >= 70 for 3 ticks in a row, or >= 85 once, or >= 70 on the final tick; until then the level shows `suspicious`. *Why:* a genuine call can open like a scam ("your son has had a fall ...") and the score drops once the reassurance arrives; an alert on the first strong tick cannot be withdrawn. *How it was chosen:* `scripts/live_traces.py` records every tick's score once per split; `scripts/tune_alerts.py select` replays 240 rules on dev 2 only and takes the lowest false-alert rate that loses <= 3 points of alerted scams and <= 4 s of median alert time (rule fixed before looking). *Cost:* word-based alerts arrive later.
+- **Browser:** mic via `web/mic.js` (see below), 100 ms frames, echo cancellation; frames are **zeroed while the agent is speaking** (half-duplex: its warning is not transcribed as the caller). "As live call" streams a sample through the same WebSocket paced by the wall clock (an AudioContext created without a user gesture stays suspended, so its clock cannot pace the stream). Scrolling 20 s waveform/spectrogram, growing timeline, live transcript, alert banner + spoken warning.
 - **Checked in Chrome (simulated live, different-voice digital-arrest scam):** suspicious at 6 s, SCAM alert at 10 s of audio (11.1 s wall), events ~0.1-1 s behind audio time, final result rendered with 10 flag marks. Mic mode was not testable here (no microphone in the automated browser).
 
 ## UI redesign (design system)
@@ -47,3 +48,18 @@
 - **Deep links:** `/?sample=<id>&live=0` auto-runs an example, `?tab=results&split=test`, `?theme=light|dark` (used to take the README screenshots with headless Chrome and `--force-prefers-reduced-motion`).
 - **Server:** UI files are sent with `Cache-Control: no-cache` so a stale UI is never shown during a demo.
 - **Bugs found while testing the redesign:** a class-name collision (`.agent` used by both the assistant card and chat bubbles) made each bubble 440 px tall; the script tile showed "59% similar to a courier scam" on a legit call that the system had scored as no match (now "No match: closest script is only 59% similar, below the threshold").
+
+## Microphone capture (`web/mic.js`)
+- The `AudioContext` runs at the **device's native rate** (as the microphone test page does) and our own resampler converts to 16 kHz: `y[m] = sum_i x[i] h(i - m·r)`, `h(d) = sinc(fc·d)·Hann(d)`, `r = inRate/16000`, `fc = 0.92/r`, normalised so DC gain is 1. Checked with tones at 44.1/48/96 kHz: flat to 6 kHz, 10 kHz and above suppressed by >= 70 dB, streaming output identical to one-shot.
+- *Why changed:* the earlier version forced a 16 kHz `AudioContext` for the microphone, which the test page never exercised; that can give silence on some devices and fails in some browsers.
+- Device picker (home page and during a call), "Check it" level meter, "Hearing you / No sound" status, and **Record a clip** (`MediaRecorder` -> `/api/analyze`) as an independent second path. Server decoding falls back to PyAV, so webm/m4a no longer depend on an `ffmpeg` program on the PATH.
+- Verified in headless Chrome and Edge with a **fake** microphone playing a project WAV. Real hardware must be checked on the demo laptop.
+
+## Speech Lab (`api/lab.py`, `web/lab.js`)
+- Excerpt (<= 15 s) -> damage (`audio/degrade.py`, applied in the order speaker, microphone, line, noise) -> re-normalise -> VAD, STFT, peaks, hashes + match, YIN, energy, ZCR, MFCC. Nothing is stored. About 0.3-0.5 s per run on the demo laptop; tempo changes add about 1 s (ffmpeg process).
+- One time axis for all plots; click to play from that point; hover reads pitch, energy and ZCR.
+
+## Scam Drill (`api/drill.py`, `web/drill.js`)
+- Clips: undamaged calls from the holdout and test 2 audio (English by default, Hinglish optional). Labels stay on the server until the guess; one answer per round. ScamShield's verdict is the real upload pipeline (flagged = high or scam, as in the evaluation), prepared in a background thread.
+- A game of a few calls is **not** an accuracy measurement; the UI says so.
+

@@ -26,3 +26,9 @@
 **Threshold:** provisional 50 (between worst negative 40 and weakest positive 62); recalibrate on dev in Phase 4. A 10 s GSM excerpt gave 88 aligned hashes, so live windows will be close to the threshold: calibrate per window length.
 **Why speed change hurts:** `atempo` keeps pitch but stretches time, so dt values and offsets drift; only hashes from short spans still align.
 **Plot:** `plot_offset_histograms(...)` -> `artifacts/results/offset_hist_example.png` (spike at +5.0 s for an excerpt starting at 5 s).
+
+## Damage functions (`audio/degrade.py`, used by the Speech Lab)
+- Noise at a target SNR: `y = x + g·n`, `g = sqrt(P_x / (P_n 10^(SNR/10)))`. Phone line: 4th-order Butterworth 300-3400 Hz, 16 -> 8 -> 16 kHz. Tape speed: rational resampling (duration x 1/f, frequencies x f). Tempo: ffmpeg `atempo` (pitch kept; the same filter that made the evaluation's spd95/spd105 clips). Clipping: limit to `(1 - a)·peak`.
+- **What the lab shows** (10 s excerpt of the English digital-arrest recording, threshold 25 aligned hashes): clean 1501; phone + 20 dB noise 969; 5 dB noise 405; tempo 110% 27 (barely); **speed 102% 20 (missed)**; speed 110% 6.
+- *Why pitch breaks it:* a hash is `(f_anchor, f_target, dt)` with exact frequency bins (31.25 Hz). Scaling all frequencies by 1.02 moves a 2 kHz peak by 40 Hz, more than one bin, so most hashes no longer match. Noise only adds extra peaks; enough true ones survive. A pitch-invariant hash (frequency ratios) would be the research extension.
+

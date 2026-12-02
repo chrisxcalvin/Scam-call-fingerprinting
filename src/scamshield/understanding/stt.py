@@ -19,7 +19,11 @@ def get_model():
 
     s = get_settings()
     log.info("loading whisper %s (%s)", s.whisper_model, s.whisper_compute_type)
-    return WhisperModel(s.whisper_model, device="cpu", compute_type=s.whisper_compute_type)
+    try:  # cached copy first: no network at startup (venue Wi-Fi must not decide whether the app starts)
+        return WhisperModel(s.whisper_model, device="cpu", compute_type=s.whisper_compute_type, local_files_only=True)
+    except Exception:
+        log.info("whisper model not cached yet: downloading")
+        return WhisperModel(s.whisper_model, device="cpu", compute_type=s.whisper_compute_type)
 
 
 def transcribe(x: np.ndarray, sr: int, *, offset_s: float = 0.0, language: str | None = None) -> list[TranscriptSegment]:

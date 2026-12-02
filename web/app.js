@@ -23,7 +23,7 @@ const LV = {
 };
 const SAMPLE_HINT = {
   scam_noisy_gsm: "A replayed recording squeezed through a phone codec. The fingerprint recognises it instantly.",
-  scam_snr10: "The same known recording buried in noise. Fingerprint and words both agree.",
+  scam_snr10: "A known robocall recording buried in noise. The fingerprint still recognises it.",
   scam_other_voice: "A new voice reading the same script. No fingerprint, so it is caught by what is said.",
   scam_hinglish: "Hindi–English mix on a telephone line. A harder case for the language layer.",
   legit_bank_otp: "A genuine bank alert that mentions PIN and OTP. It stays safe because it says never to share them.",
@@ -200,9 +200,11 @@ function setTile(id, {val, sub, meter, tone}) {
   const t = $("tile-" + id); t.classList.remove("hot", "warm", "cool", "on"); if (tone) t.classList.add(tone, "on");
 }
 const toneOf = (v, hot = 0.6, warm = 0.25) => (v >= hot ? "hot" : v >= warm ? "warm" : null);
-function tilesFromComponents(c, hit) {
+const ordinaryTalk = (reasons) => (reasons || []).some((x) => x.includes("ordinary conversation"));
+const TALK_TILE = {val: "Everyday talk", sub: "Sounds like ordinary conversation, not a scam call.", meter: 0};
+function tilesFromComponents(c, hit, reasons) {
   setTile("fp", hit ? {val: "Known recording", sub: "Audio matches a known scam recording.", meter: c.fingerprint, tone: "hot"} : {val: "No match", sub: "Not a recording we already know.", meter: 0, tone: null});
-  setTile("script", {val: pct(c.script, 0), sub: "How scam-like the wording is so far.", meter: c.script, tone: toneOf(c.script)});
+  setTile("script", ordinaryTalk(reasons) ? TALK_TILE : {val: pct(c.script, 0), sub: "How scam-like the wording is so far.", meter: c.script, tone: toneOf(c.script)});
   setTile("flags", {val: pct(c.redflags, 0), sub: "Strength of red-flag phrases heard so far.", meter: c.redflags, tone: toneOf(c.redflags)});
 }
 function tilesFromResult(r) {
@@ -211,6 +213,7 @@ function tilesFromResult(r) {
   else setTile("fp", {val: "No match", sub: r.fingerprint.length ? `Only ${r.fingerprint[0].aligned_hashes} hashes align: not a known recording.` : "Not a recording we already know.", meter: 0, tone: null});
   const s = r.script[0], kind = s ? (TYPE[s.scam_type] || s.scam_type) : "scam";
   setTile("script", !r.transcript.length ? {val: "–", sub: "No speech to analyse.", meter: 0}
+    : ordinaryTalk(r.final.top_reasons) ? TALK_TILE
     : c.script > 0 ? {val: pct(c.script, 0), sub: `The wording is typical of a ${kind}.`, meter: c.script, tone: toneOf(c.script)}
     : {val: "Ordinary", sub: "The wording looks like an ordinary call, not a scam.", meter: 0});
   const act = r.red_flags.filter((f) => !f.negated), neg = r.red_flags.length - act.length;
@@ -221,9 +224,8 @@ function tilesFromResult(r) {
 function resetTiles() {
   for (const id of ["fp", "script", "flags", "voice"]) setTile(id, {val: "–", sub: id === "fp" ? "Waiting for audio" : id === "voice" ? "Context only" : "Waiting for speech", meter: 0});
 }
-function renderTranscript(segs, flags) {
-  if (!segs.length) { $("transcript").innerHTML = '<p class="empty">No speech was recognised in this recording.</p>'; $("flag-legend").innerHTML = ""; return; }
-  $("transcript").innerHTML = segs.map((s) => {
+function segmentsHTML(segs) {                        // transcript lines with the red-flag phrases highlighted
+  return segs.map((s) => {
     let html = esc(s.text);
     for (const f of s.flags) {
       const tip = f.category.replace("_", " ") + (f.negated ? ": cleared by safe context" : "");
@@ -232,6 +234,10 @@ function renderTranscript(segs, flags) {
     }
     return `<div class="seg ${s.flags.some((f) => !f.negated) ? "flagged" : ""}"><span class="t">${fmtT(s.start_s)}</span><p>${html}</p></div>`;
   }).join("");
+}
+function renderTranscript(segs, flags) {
+  if (!segs.length) { $("transcript").innerHTML = '<p class="empty">No speech was recognised in this recording.</p>'; $("flag-legend").innerHTML = ""; return; }
+  $("transcript").innerHTML = segmentsHTML(segs);
   const cnt = {}; for (const f of flags) if (!f.negated) cnt[f.category] = (cnt[f.category] || 0) + 1;
   const neg = flags.filter((f) => f.negated).length;
   $("flag-legend").innerHTML = Object.entries(cnt).map(([c, n]) => `<span class="chip">${esc(c.replace("_", " "))} <b>${n}</b></span>`).join("") + (neg ? `<span class="chip off" title="Cancelled by safe context">cleared <b>${neg}</b></span>` : "");
@@ -288,12 +294,13 @@ function redrawAll() {
 
 /* ================= agent ================= */
 function agentState(s) { const el = $("agent-state"); el.dataset.s = s; el.textContent = {idle: "Ready", thinking: "Thinking", speaking: "Speaking", listening: "Listening"}[s] || s; }
-let agentSpeaking = false, speakFailsafe = null;
+let agentSpeaking = false, speakFailsafe = null, speakWatch = null;
 const holds = new Set();                              // reasons the (simulated) call must pause: the bot is talking, or the user is asking
 function setHold(reason, on) { on ? holds.add(reason) : holds.delete(reason); if (live && live.hold) live.hold(holds.size > 0); }
-function speakingState(on) {
+function speakingState(on, maxMs = 45000) {
   agentSpeaking = on; setHold("agent", on); agentState(on ? "speaking" : "idle");
-  clearTimeout(speakFailsafe); if (on) speakFailsafe = setTimeout(() => speakingState(false), 45000);   // never stay muted forever
+  clearTimeout(speakFailsafe); if (!on) clearInterval(speakWatch);
+  if (on) speakFailsafe = setTimeout(() => speakingState(false), Math.min(45000, maxMs));   // never stay muted forever
 }
 function stopSpeaking() {
   if (player) { const p = player; player = null; p.onended = p.onerror = p.onplaying = null; p.pause(); }
@@ -303,8 +310,11 @@ function stopSpeaking() {
 function speak(text) {
   if (!speakOn || !("speechSynthesis" in window)) return;
   stopSpeaking(); const u = new SpeechSynthesisUtterance(text);
-  u.onstart = () => speakingState(true); u.onend = u.onerror = () => speakingState(false);
-  speakingState(true); speechSynthesis.speak(u);
+  u.onstart = () => speakingState(true, 3000 + text.length * 100); u.onend = u.onerror = () => speakingState(false);
+  speakingState(true, 3000 + text.length * 100); speechSynthesis.speak(u);
+  // some browsers never fire onend (the microphone would stay muted): also watch the synthesiser itself
+  let quiet = 0;
+  speakWatch = setInterval(() => { quiet = speechSynthesis.speaking || speechSynthesis.pending ? 0 : quiet + 1; if (quiet >= 3) speakingState(false); }, 500);
 }
 function sayAudio(url, text) {
   if (!speakOn) return; if (!url) { speak(text); return; }
@@ -343,9 +353,10 @@ async function pttStart(e) {
   e.preventDefault(); if ($("btn-ptt").disabled) return;
   if (rec && pttToggled) { pttToggled = false; pttStop(true); return; }          // second tap ends a tap-to-talk recording
   if (rec) return;
+  if (e.pointerId != null) try { $("btn-ptt").setPointerCapture(e.pointerId); } catch {}   // release outside the button still ends it
   pttHeld = true; pttStartedAt = performance.now(); stopSpeaking(); setHold("ptt", true);
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}});
+    const stream = await Mic.open();
     const quickTap = !pttHeld && performance.now() - pttStartedAt < 600;        // a tap on an already-allowed mic
     if (!pttHeld && !quickTap) {                                                // released while the permission prompt was open
       stream.getTracks().forEach((t) => t.stop()); setHold("ptt", false);
@@ -400,7 +411,7 @@ function liveReset(kind, name) {
   stopSpeaking(); current = null; shownScore = 0; shownRisk = false;
   showSession(true); $("alert").hidden = true; $("player").hidden = true; $("session").classList.remove("loading");
   $("clip-title").textContent = name; $("clip-meta").textContent = kind === "mic" ? "Microphone" : "Streaming at real-time speed";
-  $("live-pill").hidden = false; $("live-time").textContent = "0:00"; $("btn-stop").hidden = false;
+  $("live-pill").hidden = false; $("live-time").textContent = "0:00"; $("btn-stop").hidden = false; $("mic-live").hidden = true;
   setVerdict({score: 0, level: "safe", reasons: [], listening: true}); resetTiles();
   $("transcript").innerHTML = '<p class="empty">Listening… the transcript appears as people speak.</p>'; $("flag-legend").innerHTML = "";
   $("agent-log").innerHTML = ""; addBubble("sys", "Listening. I'll warn you if something looks wrong."); $("quick").innerHTML = ""; enableAgent(false);
@@ -422,7 +433,7 @@ function liveEvent(e) {
   else if (e.type === "risk") {
     const st = e.state; L.timeline.push(st); L.firstRisk = true; shownRisk = true;
     setVerdict({score: st.score, level: st.level, reasons: st.top_reasons, scamType: L.fp ? L.fp.scam_type : null});
-    tilesFromComponents(st.components, !!L.fp); buildQuick(st.level); liveDraw();
+    tilesFromComponents(st.components, !!L.fp, st.top_reasons); buildQuick(st.level); liveDraw();
   } else if (e.type === "alert") {
     banner(`${LV[e.level].label} at ${fmtT(e.t_s)}: hang up and don't share any code or money.`);
     addBubble("agent warn", e.message); sayAudio(e.audio_url, e.message);
@@ -436,7 +447,7 @@ function liveEvent(e) {
     render(e.result, {keepAlert: true, keepChat: true}); $("agent-log").innerHTML = log; $("agent-log").scrollTop = 1e9;
   } else if (e.type === "error") { setStatus("Error", "err"); addBubble("agent", e.message); }
 }
-function setLiveUI(on) { $("live-pill").hidden = !on; $("btn-stop").hidden = !on; }
+function setLiveUI(on) { $("live-pill").hidden = !on; $("btn-stop").hidden = !on; if (!on) $("mic-live").hidden = true; }
 function openLive(kind, name) {
   liveReset(kind, name);
   const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws/live`);
@@ -452,63 +463,119 @@ function sendPCM(ws, f32) {                           // Float32 16 kHz -> PCM16
   if (!agentSpeaking) for (let i = 0; i < f32.length; i++) pcm[i] = Math.max(-32768, Math.min(32767, Math.round(f32[i] * 32767)));
   ws.send(pcm.buffer);
 }
-function makeResampler(inRate) {                      // linear resampler to 16 kHz (only used if the browser would not give a 16 kHz context)
-  const ratio = inRate / 16000; let pos = 0, tail = new Float32Array(0);
-  return (block) => {
-    const x = new Float32Array(tail.length + block.length); x.set(tail); x.set(block, tail.length);
-    const out = []; while (pos + 1 < x.length) { const i = Math.floor(pos), f = pos - i; out.push(x[i] * (1 - f) + x[i + 1] * f); pos += ratio; }
-    const keep = Math.floor(pos); tail = x.slice(keep); pos -= keep; return Float32Array.from(out);
-  };
+const barWidth = (peak) => `${Math.min(100, Math.round(Math.sqrt(peak) * 140))}%`;   // square root: quiet speech stays visible
+function setMeter(peak) { const m = $("mic-meter"); m.hidden = peak == null; if (peak != null) m.firstElementChild.style.width = barWidth(peak); }
+function micState(text, kind) { const el = $("mic-state"); el.textContent = text; el.dataset.k = kind || ""; }
+const HEARD_PEAK = 0.02, SILENT_PEAK = 0.004;          // loudest sample (full scale 1.0): clearly speech / nothing at all
+
+/* Fill every microphone drop-down with the devices the browser can see. */
+async function fillMics(active) {
+  const mics = await Mic.list().catch(() => []), want = active || Mic.saved();
+  for (const id of ["mic-home", "mic-select"]) {
+    $(id).innerHTML = (mics.length ? "" : '<option value="">System default</option>') + mics.map((m) => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join("");
+    if (mics.some((m) => m.id === want)) $(id).value = want;
+  }
 }
-function setMeter(level) { const m = $("mic-meter"); m.hidden = level == null; if (level != null) m.firstElementChild.style.width = `${Math.min(100, Math.round(Math.sqrt(level) * 260))}%`; }
+
 async function startMicInner() {
-  // Create the AudioContext NOW, synchronously inside the click: browsers only let it run if it is created while the
-  // click's user activation is still valid, and the permission prompt below can take longer than that window.
-  let ctx; try { ctx = new AudioContext({sampleRate: 16000}); } catch { ctx = new AudioContext(); }
-  let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, channelCount: 1}}); }
-  catch (err) { ctx.close(); throw err; }
-  const ws = await openLive("mic", "Live call (microphone)").catch(() => null);
-  if (!ws) { stream.getTracks().forEach((t) => t.stop()); ctx.close(); showSession(false); return; }
-  await ctx.resume();                                  // a context created before a long permission prompt may still be suspended
-  await ctx.audioWorklet.addModule("pcm-worklet.js");
-  const src = ctx.createMediaStreamSource(stream), node = new AudioWorkletNode(ctx, "pcm-forwarder");
-  const resample = ctx.sampleRate === 16000 ? (b) => b : makeResampler(ctx.sampleRate);
-  let buf = [], peak = 0, heard = 0, samples = 0, lvl = 0, warned = false;
-  node.port.onmessage = (m) => {
-    const b = resample(m.data); for (let i = 0; i < b.length; i++) { buf.push(b[i]); lvl = Math.max(lvl * 0.9995, Math.abs(b[i])); }
-    samples += b.length; peak = Math.max(peak, lvl);
-    if (buf.length >= 1600) {
+  let ws = null, buf = [], loudest = 0, samples = 0, warned = false, cap = null, closed = false;
+  const onBlock = (block) => {                          // 16 kHz Float32 from Mic.capture
+    for (let i = 0; i < block.length; i++) buf.push(block[i]);
+    while (ws && buf.length >= 1600) {                  // 100 ms frames; audio heard before the socket opens is kept
       const f = Float32Array.from(buf.splice(0, 1600)); sendPCM(ws, f);
-      let e = 0; for (const v of f) e += v * v; e /= f.length; setMeter(e);
-      if (e > 4e-6) heard++;
-      if (!warned && samples > 16000 * 6 && heard < 3) { warned = true; banner("I can't hear any sound from the microphone. Check that the right input device is selected, that it isn't muted, and that you're not in another app that holds the mic.", "neutral"); }
+      let p = 0; for (const v of f) p = Math.max(p, Math.abs(v));
+      samples += f.length; loudest = Math.max(loudest, p); setMeter(p);
+      if (agentSpeaking) micState("Paused while ScamShield speaks", "wait");
+      else if (p > HEARD_PEAK) { micState("Hearing you", "ok"); if (warned) { warned = false; $("alert").hidden = true; } }
+      else if (loudest > HEARD_PEAK) micState("Listening", "");
+      if (!warned && samples > 16000 * 5 && loudest < SILENT_PEAK) {
+        warned = true; micState("No sound", "bad");
+        banner(`No sound is arriving from “${cap ? cap.label : "the microphone"}”. Pick another microphone in the list above, check it isn't muted, or end the call and use “Record a clip”.`, "neutral");
+      }
     }
   };
-  src.connect(node);
-  live.stopFn = () => { setMeter(null); src.disconnect(); node.disconnect(); stream.getTracks().forEach((t) => t.stop()); ctx.close(); if (ws.readyState === 1) ws.send(JSON.stringify({type: "stop"})); setStatus("Finishing…", "busy"); };
+  cap = await Mic.capture({onBlock});                   // first await: the AudioContext is created inside the click
+  const sock = await openLive("mic", "Live call (microphone)").catch(() => null);
+  if (!sock) { cap.stop(); showSession(false); throw new Error("the server did not answer"); }
+  ws = sock;
+  $("mic-live").hidden = false; micState("Waiting for sound…", "");
+  await fillMics(cap.deviceId);
+  $("mic-select").onchange = async () => {              // switch microphones without ending the call
+    const id = $("mic-select").value; Mic.save(id); micState("Switching…", "wait");
+    try {
+      const next = await Mic.capture({deviceId: id, onBlock});
+      cap.stop(); cap = next; buf = []; loudest = 0; samples = 0; warned = false; $("alert").hidden = true; micState("Waiting for sound…", "");
+      if (closed) cap.stop();
+    } catch (err) { micState("Could not switch", "bad"); banner(Mic.explain(err), "neutral"); }
+  };
+  const session = live;
+  live.stopFn = () => { session.stopFn = null; closed = true; setMeter(null); $("mic-live").hidden = true; cap.stop(); if (sock.readyState === 1) sock.send(JSON.stringify({type: "stop"})); setStatus("Finishing…", "busy"); };
+  sock.addEventListener("close", () => { if (!closed) { closed = true; setMeter(null); cap.stop(); } });
 }
 function homeError(msg) {
   const el = $("home-alert"); $("home-alert-text").textContent = msg + " ";
   const a = document.createElement("a"); a.href = "/mic-test.html"; a.textContent = "Run the microphone test"; a.style.cssText = "color:var(--primary);font-weight:600;margin-left:4px";
   $("home-alert-text").appendChild(a); el.hidden = false; setStatus("Mic problem", "err");
 }
+function micBlocked() {                              // why this page cannot use a microphone at all (or null)
+  if (Mic.supported()) return null;
+  const embedded = /Electron|Code\/|Antigravity|vscode/i.test(navigator.userAgent);
+  return `The browser is hiding the microphone from this page (${embedded ? "this looks like an embedded IDE browser" : `address ${location.host} is not a secure context`}). Open http://localhost:${location.port || 80} in Chrome or Edge.`;
+}
 async function startMic() {
   $("home-alert").hidden = true;
-  const embedded = /Electron|Code\/|Antigravity|vscode/i.test(navigator.userAgent);
-  if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    return homeError(`The browser is hiding the microphone from this page (${embedded ? "this looks like an embedded IDE browser" : `address ${location.host} is not a secure context`}). Open http://localhost:${location.port || 80} in Chrome or Edge.`);
-  }
+  if (micBlocked()) return homeError(micBlocked());
+  if (recorder) { await finishRecording(false); }
+  stopCheck();
   try { await startMicInner(); }
   catch (err) {
     if (live && live.ws) { try { live.ws.close(); } catch {} }
     live = null; setLiveUI(false); setMeter(null); showSession(false);
-    const n = err && err.name;
-    homeError(n === "NotAllowedError" || n === "SecurityError" ? "Microphone permission is blocked. Click the icon at the left of the address bar, allow the microphone, and reload."
-      : n === "NotFoundError" ? "The browser can't find a microphone. Check the input device in Windows sound settings."
-      : n === "NotReadableError" ? "Another app is holding the microphone (Zoom, Teams, Discord…). Close it and try again."
-      : `Microphone setup failed (${n || "error"}: ${err && err.message ? err.message : "unknown"}).`);
+    homeError(Mic.explain(err));
   }
+}
+
+/* ---- "Record a clip": the browser's own recorder, then the same analysis as an upload ---- */
+let recorder = null;
+async function toggleRecording() {
+  $("home-alert").hidden = true;
+  if (recorder) return finishRecording(true);
+  if (micBlocked()) return homeError(micBlocked());
+  stopCheck(); stopSpeaking();
+  try {
+    recorder = await Mic.record({maxSeconds: 120, onLevel: (p, s) => {
+      $("record-label").textContent = `Stop and analyse (${fmtT(s)})`; checkMeter(p);
+    }});
+  } catch (err) { recorder = null; return homeError(Mic.explain(err)); }
+  $("btn-record").classList.add("recording"); $("check-result").textContent = "Recording… speak, or play a call near the microphone."; $("check-result").dataset.k = "";
+  fillMics();
+  recorder.done.then(() => { if (recorder) finishRecording(true); });          // reached the time limit
+}
+async function finishRecording(use) {
+  const r = recorder; if (!r) return; recorder = null;
+  const out = await r.stop();
+  $("btn-record").classList.remove("recording"); $("record-label").textContent = "Record a clip"; checkMeter(null); $("check-result").textContent = "";
+  if (!use) return;
+  if (out.peak < SILENT_PEAK) return homeError("The recording is silent. Pick another microphone in the list and press “Check it”.");
+  if (out.seconds < 1) return homeError("That was too short. Record at least a second of speech.");
+  analyze(out.blob, "My recording.webm");
+}
+
+/* ---- "Check it": 5 seconds of level meter on the home page ---- */
+let check = null;
+function checkMeter(p) { const m = $("check-meter"); m.hidden = p == null; if (p != null) m.firstElementChild.style.width = barWidth(p); }
+function stopCheck() { if (check) { check.stop(); check = null; checkMeter(null); } }
+async function checkMic() {
+  if (micBlocked()) return homeError(micBlocked());
+  if (recorder) return;
+  stopCheck(); const out = $("check-result"); out.dataset.k = ""; out.textContent = "Say something…";
+  try {
+    const c = await Mic.record({maxSeconds: 5, onLevel: checkMeter}); check = c; fillMics();
+    const r = await c.done; if (check !== c) return; check = null; checkMeter(null);
+    const ok = r.peak >= HEARD_PEAK;
+    out.dataset.k = ok ? "ok" : "bad";
+    out.textContent = ok ? `Working: loudest level ${Math.round(r.peak * 100)}%.` : r.peak < SILENT_PEAK ? "Silent. Choose another microphone, or check the Windows input volume and mute key." : `Very quiet (${(r.peak * 100).toFixed(1)}%). Speak closer or raise the Windows input volume.`;
+  } catch (err) { out.textContent = ""; homeError(Mic.explain(err)); }
 }
 const neutralBanner = (t) => { showSession(true); banner(t, "neutral"); };
 async function simulateLive(id, title) {
@@ -530,7 +597,8 @@ async function simulateLive(id, title) {
     while (due - sent >= 1600 || (due === data.length && sent < data.length)) { const n = Math.min(1600, data.length - sent); sendPCM(ws, data.subarray(sent, sent + n)); sent += n; }
     if (sent >= data.length) { clearInterval(timer); if (ws.readyState === 1) ws.send(JSON.stringify({type: "stop"})); setStatus("Finishing…", "busy"); }
   }, 100);
-  live.stopFn = () => { clearInterval(timer); live.hold = null; try { src.stop(); } catch {} ctx.close(); if (ws.readyState === 1) ws.send(JSON.stringify({type: "stop"})); setStatus("Finishing…", "busy"); };
+  const session = live;
+  live.stopFn = () => { session.stopFn = null; clearInterval(timer); session.hold = null; try { src.stop(); } catch {} ctx.close().catch(() => {}); if (ws.readyState === 1) ws.send(JSON.stringify({type: "stop"})); setStatus("Finishing…", "busy"); };
 }
 
 /* ================= actions ================= */
@@ -549,7 +617,13 @@ async function analyze(blob, name) {
     render(j);
   } catch (e) {
     $("session").classList.remove("loading"); $("clip-meta").textContent = "Failed"; setStatus("Error", "err");
-    $("verdict-title").textContent = "Couldn't analyse this recording"; $("verdict-sub").textContent = "";
+    $("level").textContent = "Not analysed"; $("level-icon").setAttribute("href", "#i-info");
+    $("verdict-title").textContent = "Couldn't analyse this recording";
+    $("transcript").innerHTML = '<p class="empty">Nothing to show: the analysis did not run.</p>';
+    const retry = document.createElement("button");          // the audio is still in memory: no need to record again
+    retry.type = "button"; retry.className = "btn primary sm"; retry.id = "btn-retry"; retry.textContent = "Try again";
+    retry.addEventListener("click", () => analyze(blob, name));
+    $("verdict-sub").replaceChildren("Your audio is still here. ", retry);
     banner(e instanceof TypeError ? "Can't reach the server. Check that it is running, then try again." : `Could not analyse: ${e.message}`, "neutral");
   }
 }
@@ -560,6 +634,7 @@ async function playSample(id, title) {
 }
 function newCall() {
   if (live && live.stopFn) { live.stopFn(); live = null; }
+  $("mic-live").hidden = true;
   stopSpeaking(); current = null; shownScore = 0; pipeResult = null; $("pipeline-empty").hidden = false; $("pipeline-body").hidden = true;
   $("player").pause(); $("player").hidden = true; $("alert").hidden = true; showSession(false); setStatus("Ready", "ok");
 }
@@ -620,9 +695,11 @@ function renderSplit(name, s) {
     <article class="card"><h3>Flagged vs not flagged</h3><p class="muted">Every clip in this split, using the full system.</p>
       <div class="cm"><div class="h"></div><div class="h">flagged</div><div class="h">not flagged</div><div class="h">scam</div><div class="tp"><b>${f.tp}</b>caught</div><div class="fn"><b>${f.fn}</b>missed</div><div class="h">legit</div><div class="fp"><b>${f.fp}</b>false alarm</div><div class="tn"><b>${f.tn}</b>correct</div></div></article>
     ${lv ? `<article class="card"><h3>Live detection</h3><p class="muted">Calls streamed at real-time speed through the same path as the microphone.</p><ul class="ls">
-      <li><span>Replayed recordings alerted at</span><b>${lv.fingerprint_alerts.first_alert_t_s_p50} s into the call</b></li>
+      <li><span>Replayed recordings alerted at</span><b>${lv.fingerprint_alerts.first_alert_t_s_p50 == null ? "– (no known recordings here)" : `${lv.fingerprint_alerts.first_alert_t_s_p50} s into the call`}</b></li>
       <li><span>New voices: alert after the first red-flag phrase</span><b>median ${lv.words_only.latency_s_p50} s · p95 ${lv.words_only.latency_s_p95} s</b></li>
-      <li><span>New voices alerted within 5 s</span><b>${pct(lv.words_only.share_within_5s, 0)}</b></li><li><span>Legit calls that ever alerted</span><b>${pct(lv.legit_alert_rate, 0)} (n=${lv.n_legit})</b></li></ul></article>` : ""}
+      <li><span>New voices alerted within 5 s</span><b>${pct(lv.words_only.share_within_5s, 0)}</b></li><li><span>Legit calls that ever alerted</span><b>${pct(lv.legit_alert_rate, 0)} (n=${lv.n_legit})</b></li>
+      ${s.live_before_alert_confirmation ? `<li><span>Same, before alerts needed confirmation</span><b>${pct(s.live_before_alert_confirmation.legit_alert_rate, 0)}</b></li>` : ""}</ul>
+      ${lv.note ? `<p class="muted small" style="margin-top:8px">${esc(lv.note)}</p>` : ""}</article>` : ""}
     <article class="card"><h3>Speed (upload, per call)</h3><p class="muted">Median time per stage in milliseconds.</p><div class="bars" id="r-time"></div><p class="muted small" style="margin-top:8px">Total: ${t.total.p50_ms} ms median · ${t.total.p95_ms} ms p95</p></article>
   </div>
   <details class="more"><summary>Charts, misses and calibration</summary>
@@ -640,9 +717,11 @@ function fillResultBars(s) {
   barRows($("r-time"), tm.map((x) => [x.stage.replace("_", " "), x.p50_ms]), {max: Math.max(...tm.map((x) => x.p50_ms)), fmt: (v) => v.toFixed(0)});
 }
 function paintResults() {
-  const j = results, order = ["test", "holdout", "dev"].filter((k) => j.splits[k]);
+  const j = results, order = ["test2", "holdout", "test", "dev2", "dev"].filter((k) => j.splits[k]);
   if (!splitKey || !j.splits[splitKey]) splitKey = order[0];
-  $("results").innerHTML = `<div class="seg-ctl" role="group" aria-label="Data split">${order.map((k) => `<button data-k="${k}" aria-pressed="${k === splitKey}">${SPLIT_INFO[k][0]}<small>${SPLIT_INFO[k][1]}</small></button>`).join("")}</div>
+  const e = j.everyday, row = (label, r) => (r ? `<li><span>${label}</span><b>${r.flagged} of ${e.n} flagged · ${r.suspicious} amber</b></li>` : "");
+  const talk = e ? `<article class="card everyday"><h3>Ordinary talk: false alarms</h3><p class="muted">${esc(e.n)} hand-written everyday lines (introductions, chats, college talk, Hinglish), checked as text.</p><ul class="ls">${row("Wording model alone (as in the report)", e.without_check)}${row("With the ordinary-talk check (the app now)", e.with_check)}</ul></article>` : "";
+  $("results").innerHTML = `${talk}<div class="seg-ctl" role="group" aria-label="Data split">${order.map((k) => `<button data-k="${k}" aria-pressed="${k === splitKey}">${SPLIT_INFO[k][0]}<small>${SPLIT_INFO[k][1]}</small></button>`).join("")}</div>
     <p class="muted" style="margin:-8px 0 var(--s4)">${esc(j.splits[splitKey].n_clips)} clips · ${j.splits[splitKey].n_scam} scam, ${j.splits[splitKey].n_legit} legit</p>
     ${renderSplit(splitKey, j.splits[splitKey])}
     <p class="meta">Generated ${esc(j.generated_at)} · speech-to-text: Whisper ${esc(j.stt.model)} (${esc(j.stt.language)}) · commit ${esc(j.git_commit || "n/a")}</p>`;
@@ -658,16 +737,54 @@ async function loadResults() {
 }
 
 /* ================= wiring ================= */
+const TABS = ["console", "lab", "words", "drill", "pipeline", "results"];
 function switchTab(t) {
+  if (!TABS.includes(t)) t = "console";
   document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
-  for (const v of ["console", "pipeline", "results"]) $("tab-" + v).hidden = v !== t;
+  for (const v of TABS) $("tab-" + v).hidden = v !== t;
+  if (t !== "console") stopCheck();
+  if (typeof Lab !== "undefined") t === "lab" ? Lab.show() : Lab.hide();
+  if (typeof Drill !== "undefined") t === "drill" ? Drill.show() : Drill.hide();
+  if (typeof Words !== "undefined") t === "words" ? Words.show() : Words.hide();
   if (t === "results") loadResults();
   requestAnimationFrame(redrawAll);
 }
 document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { switchTab(b.dataset.go); window.scrollTo({top: 0}); }));
+
+/* ---- decorative wave behind the home headline (not data): follows the pointer, pauses when hidden ---- */
+(function heroWave() {
+  const cv = $("hero-wave"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let px = 0.5, energy = 0.35, target = 0.35;
+  cv.parentElement.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); px = (e.clientX - r.left) / r.width; target = 1; });
+  cv.parentElement.addEventListener("pointerleave", () => { target = 0.35; });
+  const draw = (ms) => {
+    if (!still) requestAnimationFrame(draw);
+    if ($("tab-console").hidden || $("home").hidden) return;
+    const f = fit(cv); if (!f) return;
+    const {ctx, W, H, k} = f, t = still ? 0 : ms / 1000;
+    energy += (target - energy) * 0.05;
+    [["--primary", 1, 0.55], ["--safe", 1.7, 0.3], ["--scam", 2.6, 0.2]].forEach(([c, freq, alpha], j) => {
+      ctx.beginPath(); ctx.strokeStyle = css(c); ctx.globalAlpha = alpha; ctx.lineWidth = 1.6 * k;
+      for (let x = 0; x <= W; x += 4 * k) {
+        const u = x / W, bump = Math.exp(-((u - px) ** 2) / 0.025), a = H * 0.36 * Math.sin(Math.PI * u) * (0.18 + energy * 0.7 * bump);
+        const y = H / 2 + a * Math.sin(u * 38 * freq - t * (2.2 + j) + j * 2) * Math.cos(u * 7 + t * 0.7 + j);
+        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+  };
+  requestAnimationFrame(draw);
+})();
 $("btn-upload").addEventListener("click", () => $("file").click());
 $("file").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) analyze(f, f.name); e.target.value = ""; });
 $("btn-live").addEventListener("click", () => startMic());
+$("btn-record").addEventListener("click", () => toggleRecording());
+$("btn-check").addEventListener("click", () => checkMic());
+$("mic-home").addEventListener("change", () => { Mic.save($("mic-home").value); checkMic(); });
+if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener("devicechange", () => fillMics());
+fillMics();
 $("btn-stop").addEventListener("click", () => { if (live && live.stopFn) live.stopFn(); });
 $("btn-new").addEventListener("click", newCall);
 $("alert-close").addEventListener("click", () => { $("alert").hidden = true; });

@@ -118,7 +118,7 @@ async def tts_cached(cache_key: str):
 # Curated demo clips (docs/05 "Play sample"): served only from this whitelist, never arbitrary paths.
 SAMPLES = [
     ("scam_noisy_gsm", "Scam: KYC/OTP over a GSM phone line (library voice)", "augmented/scam_kyc_otp_en__enIN_Neerja__normal__gsm.wav"),
-    ("scam_snr10", "Scam: digital arrest, noisy (10 dB SNR)", "augmented/scam_digital_arrest_en__enIN_Neerja__normal__snr10.wav"),
+    ("scam_snr10", "Scam: fake courier robocall, noisy (10 dB SNR)", "augmented/scam_courier_en__enIN_Neerja__normal__snr10.wav"),
     ("scam_other_voice", "Scam: digital arrest, different voice (not in fingerprint library)", "clean/scam_digital_arrest_en__enUS_Guy__normal.wav"),
     ("scam_hinglish", "Scam: relative in trouble, Hinglish, telephone band", "augmented/scam_relative_hi__enIN_Prabhat__normal__tel.wav"),
     ("legit_bank_otp", "Legit: bank debit alert that mentions PIN/OTP", "clean/legit_bank_alert_en__enUS_Guy__normal.wav"),

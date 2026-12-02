@@ -12,7 +12,7 @@ import numpy as np
 from ..audio.io import load_audio
 from ..audio.preprocess import preprocess
 from ..audio.vad import vad
-from ..config import ARTIFACTS_DIR, FP_DT_RANGE_S, HOP, TARGET_SR
+from ..config import ARTIFACTS_DIR, FP_DT_RANGE_S, HOP, TALK_GATE_PATH, TARGET_SR
 from ..fingerprint.hashing import make_hashes
 from ..fingerprint.index import FingerprintIndex
 from ..fingerprint.matcher import match, offset_histogram
@@ -37,6 +37,7 @@ class Models:
     fp_meta: dict = field(default_factory=dict)
     library: ScriptLibrary | None = None
     text_model: object | None = None       # understanding.text_model.TextModel (learned Layer 2)
+    talk_gate: object | None = None        # TextModel "is this ordinary conversation?" with meta["threshold"]
     stt_ready: bool = False
 
     def load(self, warm_stt: bool = True) -> "Models":
@@ -53,6 +54,8 @@ class Models:
             from ..understanding.text_model import MODEL_PATH, TextModel
             if MODEL_PATH.exists():
                 self.text_model = TextModel.load()                      # load the embedder now, not on the first request
+            if TALK_GATE_PATH.exists():
+                self.talk_gate = TextModel.load(TALK_GATE_PATH)
         else:
             log.warning("artifacts missing: run scripts/build_library.py")
         if warm_stt:
@@ -115,6 +118,12 @@ def risk_timeline(duration_s: float, hashes, transcript: list[TranscriptSegment]
     return out
 
 
+def is_ordinary_talk(text: str, models: "Models | None") -> bool:
+    """True when the ordinary-talk classifier is confident (above its development-set threshold) about `text`."""
+    gate = models.talk_gate if models is not None else None
+    return bool(gate is not None and text.strip() and gate.decision([text])[0] > gate.meta["threshold"])
+
+
 def _fuse_layers(fp_hit_type: str | None, fp_score: float, sm: list, flags: list, text: str, cfg: dict,
                  t_s: float, models: "Models | None" = None) -> RiskState:
     """Shared by the timeline, the final result and the live session: layer outputs -> components -> fuse().
@@ -126,12 +135,16 @@ def _fuse_layers(fp_hit_type: str | None, fp_score: float, sm: list, flags: list
         script_c = text_component(float(models.text_model.decision([text])[0]), cfg)
     else:
         script_c = script_component(top_sm.similarity, cfg) if top_sm else 0.0
+    neg_free = [f for f in flags if not f.negated]
+    ordinary = not neg_free and not fp_hit_type and is_ordinary_talk(text, models)
+    if ordinary:
+        script_c = 0.0                          # everyday conversation: the call-script wording model does not apply
     comps = RiskComponents(fingerprint=fp_score if fp_hit_type else 0.0, script=script_c,
                            redflags=redflag_score(flags), voice=0.0)   # voice not scored until calibrated
-    neg_free = [f for f in flags if not f.negated]
     cats = sorted({f.category for f in neg_free}, key=lambda c: -max(f.weight for f in neg_free if f.category == c))
     details = {"fp_scam_type": fp_hit_type, "script_scam_type": top_sm.scam_type if top_sm else None,
-               "similarity": top_sm.similarity if top_sm else 0.0, "flag_categories": cats, "learned": learned}
+               "similarity": top_sm.similarity if top_sm else 0.0, "flag_categories": cats, "learned": learned,
+               "ordinary_talk": ordinary}
     return fuse(comps, fp_hit_type is not None, t_s=t_s, details=details,
                 safe_context=bool(safe_context_hits(text)), cfg=cfg)
 

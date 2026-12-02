@@ -50,7 +50,9 @@ def test_fusion_noisy_or_and_levels():
 
 
 def test_script_component_mapping():
-    assert script_component(0.3) == 0 and script_component(0.95) == 1 and 0 < script_component(0.7) < 1
+    cfg = {"script_sim_range": [0.55, 0.85]}        # own range: the calibrated one in artifacts/ must not decide this
+    assert script_component(0.3, cfg) == 0 and script_component(0.95, cfg) == 1
+    assert script_component(0.7, cfg) == pytest.approx(0.5, abs=1e-4)
 
 
 def test_every_scam_type_has_a_warning():

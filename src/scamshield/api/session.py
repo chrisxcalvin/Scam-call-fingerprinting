@@ -5,7 +5,8 @@ Audio arrives as PCM16 16 kHz mono frames. Every TICK_S seconds of *audio time*:
   2. VAD on the last 12 s; speech segments followed by >= 0.5 s of silence are "finalised"
      (or forced after 10 s of unbroken speech) and only those are sent to Whisper
   3. script match + red flags over the transcript so far -> fusion
-  4. LevelTracker: levels only go up (a step down needs 10 s below the level's lower bound);
+  4. LevelTracker: high/scam only once the evidence is confirmed (fingerprint hit, several strong ticks in a row,
+     a very strong score, or the end of the call); a step down needs 10 s below the level's lower bound;
      an `alert` is emitted when the level rises to high/scam, at most once every 5 s.
 Times in events are audio seconds since the start of the call.
 """
@@ -20,7 +21,8 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from ..audio.vad import vad
-from ..config import ALERT_DEBOUNCE_S, LIVE_BUFFER_S, LIVE_EVAL_EVERY_S, TARGET_SR
+from ..config import (ALERT_CONFIRM_TICKS, ALERT_DEBOUNCE_S, ALERT_INSTANT_SCORE, ALERT_MIN_WORDS, ALERT_SCORE,
+                      LIVE_BUFFER_S, LIVE_EVAL_EVERY_S, TARGET_SR)
 from ..fingerprint.hashing import make_hashes
 from ..fingerprint.matcher import match
 from ..fingerprint.peaks import find_peaks
@@ -42,19 +44,45 @@ LOUD_DBFS = -35.0                 # mean power above this with no VAD segment = 
 
 
 class LevelTracker:
-    """Risk-level state machine for one call (docs/04): monotone up, slow step-down, debounced alerts."""
+    """Risk-level state machine for one call (docs/04): confirmed rises, slow step-down, debounced alerts.
 
-    def __init__(self, bounds: list[float]) -> None:
+    A live call is judged on partial transcripts, and a genuine call can open like a scam. So the level may only rise to
+    high/scam once the evidence is *confirmed*:
+        - the audio fingerprint matched a known recording, or
+        - the score stayed >= `alert_score` for `confirm_ticks` consecutive ticks (and >= `min_words` words were heard), or
+        - the score reached `instant_score` (very strong evidence), or
+        - the call has ended (the final tick sees the whole call, like the upload path) with score >= `alert_score`.
+    Until then it is shown as at most "suspicious".
+    """
+
+    def __init__(self, bounds: list[float], confirm_ticks: int = ALERT_CONFIRM_TICKS, alert_score: float = ALERT_SCORE,
+                 instant_score: float = ALERT_INSTANT_SCORE, min_words: int = ALERT_MIN_WORDS) -> None:
         self.bounds = bounds
+        self.confirm_ticks, self.alert_score = confirm_ticks, alert_score
+        self.instant_score, self.min_words = instant_score, min_words
         self.level = "safe"
+        self.streak = 0
         self.below_since: float | None = None
         self.alerted_level = "safe"
         self.last_alert_t = -1e9
 
-    def update(self, score: float, t: float, fp_hit: bool) -> tuple[str, bool]:
-        """Return (tracked level, alert_now)."""
+    def confirmed(self, score: float, fp_hit: bool, words: int, final: bool) -> bool:
+        """Whether the current evidence may raise the level to high/scam (call once per tick: it counts the streak)."""
+        self.streak = self.streak + 1 if score >= self.alert_score else 0
+        if fp_hit:
+            return True
+        if score < self.alert_score:
+            return False
+        if final:
+            return True
+        return words >= self.min_words and (self.streak >= self.confirm_ticks or score >= self.instant_score)
+
+    def update(self, score: float, t: float, fp_hit: bool, words: int = 10 ** 6, final: bool = False) -> tuple[str, bool]:
+        """Return (tracked level, alert_now). `words` = words transcribed so far; `final` = last tick of the call."""
         raw = "scam" if fp_hit else level_of(score, self.bounds)
         cur = LEVELS.index(self.level)
+        if not self.confirmed(score, fp_hit, words, final) and cur < 2 and LEVELS.index(raw) >= 2:
+            raw = "suspicious"                                     # strong but unconfirmed: warn visually, do not alert
         if LEVELS.index(raw) > cur:
             self.level, self.below_since = raw, None
         elif cur > 0:
@@ -166,7 +194,8 @@ class LiveSession:
         self.flags = red_flags(self.transcript)
         state = _fuse_layers(self.fp_hit.scam_type if self.fp_hit else None, self.fp_hit.score if self.fp_hit else 0.0,
                              self.script, self.flags, text, self.cfg, now, self.models)
-        level, alert = self.tracker.update(state.score, now, self.fp_hit is not None)
+        words = sum(len(s.text.split()) for s in self.transcript)
+        level, alert = self.tracker.update(state.score, now, self.fp_hit is not None, words=words, final=final)
         state = state.model_copy(update={"level": level})
         self.last_state = state
         self.timeline.append(state)
@@ -296,6 +325,12 @@ def simulate(models, x: np.ndarray, transcribe_fn=None, frame_ms: int = 100) -> 
     for i in range(0, len(pcm), step):
         s.push(pcm[i:i + step])
         if s.ready():
-            events += [dict(e, wall_ms=s.tick_ms[-1] if s.tick_ms else 0) for e in s.tick()]
-    events += s.tick(final=True)
+            events += _timed_tick(s)
+    events += _timed_tick(s, final=True)
     return s, events
+
+
+def _timed_tick(s: LiveSession, final: bool = False) -> list[dict]:
+    """One tick, each event tagged with the compute time that tick took (used to measure alert latency)."""
+    events = s.tick(final=final)
+    return [dict(e, wall_ms=s.tick_ms[-1]) for e in events] if events else []

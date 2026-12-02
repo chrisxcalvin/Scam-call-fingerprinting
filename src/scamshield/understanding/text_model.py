@@ -33,12 +33,13 @@ class TextModel:
     meta: dict
 
     @classmethod
-    def fit(cls, texts: list[str], is_scam: list[bool], C: float = 10.0, meta: dict | None = None) -> "TextModel":
+    def fit(cls, texts: list[str], is_scam: list[bool], C: float = 10.0, meta: dict | None = None,
+            class_weight: str | None = None) -> "TextModel":
         word = TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True, lowercase=True)
         char = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=3, sublinear_tf=True, lowercase=True)
         X = hstack([word.fit_transform(texts), char.fit_transform(texts)]).tocsr()
-        clf = LogisticRegression(C=C, max_iter=5000).fit(X, np.asarray(is_scam, dtype=int))
-        return cls(word, char, clf, {**(meta or {}), "C": C, "n_train": len(texts)})
+        clf = LogisticRegression(C=C, max_iter=5000, class_weight=class_weight).fit(X, np.asarray(is_scam, dtype=int))
+        return cls(word, char, clf, {**(meta or {}), "C": C, "class_weight": class_weight, "n_train": len(texts)})
 
     def decision(self, texts: list[str]) -> np.ndarray:
         """Decision values d(text); larger = more scam-like. Empty text -> a very negative value."""

@@ -79,12 +79,22 @@ class SpokenMessage(BaseModel):
 | `GET /api/tts/{cache_key}` | – | audio bytes (cached warning phrases) |
 | `GET /api/results` | – | contents of `artifacts/results/summary.json` (eval numbers for Results tab) |
 | `POST /api/session` | – | `{session_id}` (live mode) |
+| `GET /api/lab/sources` | – | `{sources: [{id, kind, clip_id, title}], tempo_available, max_seconds}` |
+| `GET /api/lab/audio/{source_id}` | – | WAV of a listed source |
+| `POST /api/lab/process` | multipart `source` **or** `file`; optional `start_s, length_s (1-15), snr_db, phone, speed, tempo (0.8-1.25), clipping (0-0.99)` | damaged audio (base64 WAV) + waveform, VAD, spectrogram, peaks, pitch/energy/ZCR tracks, MFCC, fingerprint result + offset histogram, stats, timings |
+| `GET /api/words` | – | commands, take counts per profile, sample words, measured accuracy |
+| `POST /api/words/enrol` | multipart `command`, `file` | stores one take as features; `{word_s, counts, ready}`; 422 if no word is heard |
+| `POST /api/words/recognise` | `profile` (mine/sample) + `file` or `sample` | decision, distances, speech boundaries, features, DTW matrices and paths, HMM scores and states, LPC |
+| `GET /api/words/check`, `POST /api/words/clear`, `GET /api/words/sample/{name}` | | leave-one-out check; delete takes; sample word WAV |
+| `POST /api/drill/start` | `{rounds: 2-10, hinglish?: bool, seed?}` | `{game_id, rounds: [{duration_s}]}` (no labels) |
+| `GET /api/drill/{game_id}/{n}/audio` | – | WAV of round n (neutral name) |
+| `POST /api/drill/{game_id}/{n}/answer` | `{guess: "scam"\|"legit"}` | `{truth, correct, scam_type, tip, system: {level, score, flagged, correct, reasons}, transcript, session_id}`; 409 if already answered |
 
 Errors: `{error: {code, message}}` with 4xx/5xx; never leak stack traces. Max upload 25 MB / 5 min.
 
 ## WebSocket `/ws/live?session_id=...`
 Client → server:
-- binary frames: **PCM16 little-endian, 16 kHz, mono**, ~100 ms each (3200 bytes). (If the browser can't give 16 kHz, resample client-side in the AudioWorklet.)
+- binary frames: **PCM16 little-endian, 16 kHz, mono**, ~100 ms each (3200 bytes). (The browser captures at the microphone's own rate and `web/mic.js` resamples to 16 kHz with a windowed-sinc low-pass.)
 - text JSON: `{"type":"start"}`, `{"type":"stop"}`, `{"type":"ping"}`.
 
 Server → client (JSON text):

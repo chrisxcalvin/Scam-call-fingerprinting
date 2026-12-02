@@ -51,3 +51,11 @@ Dev scam/legit clips (clean, tel, snr10; normal rate) are streamed through `sess
 - Words-only alerts (other voices, n=30): alerted 90%, latency p50 **1.6 s**, p95 10.3 s, within 5 s: 59%. Slow cases: Hinglish and noisy clips, where the script similarity only crosses the threshold after more sentences arrive.
 - Tick compute p50 22 ms; max 3.0 s (Whisper on a long finalised chunk).
 - **Acceptance "alert < 5 s after key phrase": met for fingerprint replays and the median words-only case, not for the slowest ~40% of words-only streams.**
+
+## Ordinary-talk check (`scripts/train_talk_gate.py`, `api/pipeline.is_ordinary_talk`)
+- **Problem:** the wording model was trained only on phone-call scripts (500 scam, 112 genuine), so everyday talk was out of its experience: on 78 hand-written everyday lines it flagged 11 and marked 19 more amber (for example a student introducing themselves).
+- **Fix:** a second classifier (same TF-IDF + logistic regression, class-balanced) trained on 700 generated everyday lines vs the 612 call scripts. Threshold = highest value reached by any development scam call (dev, dev 2) + 0.25. Above it, and only with no red-flag phrase and no known recording, the wording score is ignored.
+- **Result on the locked everyday set (text, not audio):** 1 of 78 flagged, 0 amber. The one flagged line contains "right now", an urgency red flag.
+- **Rejected first:** retraining the wording model with everyday talk removed the false alarms too, but scam recall on the hand-written holdout fell from 73% to 50%.
+- **Limits:** a scam phrased like casual chat, without any red-flag phrase, could be silenced; typed test lines do not include speech-to-text errors.
+

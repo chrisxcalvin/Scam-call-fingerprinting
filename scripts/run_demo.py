@@ -70,7 +70,9 @@ def main() -> None:
         print("\nWARN: thresholds are PROVISIONAL. Calibrate once with:  python -m scamshield.eval.run_eval --split dev")
 
     step(f"Starting server on http://localhost:{a.port}  (Ctrl+C to stop)")
-    envv = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
+    tmp = ROOT / "artifacts" / "tmp"          # large uploads spill into a temporary file: keep it on the project's drive
+    tmp.mkdir(parents=True, exist_ok=True)
+    envv = dict(os.environ, PYTHONPATH=str(ROOT / "src"), TEMP=str(tmp), TMP=str(tmp), TMPDIR=str(tmp))
     if a.offline:
         envv["AGENT_OFFLINE"] = "1"
         print("agent: OFFLINE templates")
